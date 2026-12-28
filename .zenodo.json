@@ -1,0 +1,29 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Counterexamples to the Kneser–Tits conjecture in type E8 and vanishing of exceptional Whitehead groups",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>We construct simply connected isotropic groups of type E<sub>8</sub> with nontrivial Whitehead group for the two rank-one Tits indices with anisotropic kernels of types D<sub>7</sub> and E<sub>7</sub>. The first examples are defined over finitely generated extensions of the complex numbers of transcendence degrees six and thirteen, respectively. For the first index a triquadratic norm obstruction gives independent elements of order two and examples of infinite rank. For the second, a Pfaffian calculation on the minuscule variety detects independent classes in an elementary abelian quotient.</p><p>We prove vanishing for the rank-one indices with anisotropic kernels of types outer A<sub>5</sub> and D<sub>5</sub> × A<sub>1</sub> over arbitrary fields. In characteristic different from two and at 2-cohomological dimension at most three, we also obtain vanishing for the D<sub>7</sub> and half-spin cases and describe the remaining image for the E<sub>7</sub> kernel. In characteristic two the Whitehead group vanishes for all isotropic exceptional indices when [k : k<sup>2</sup>] ≤ 2.</p>",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Kneser–Tits problem",
+    "Whitehead groups",
+    "exceptional algebraic groups",
+    "R-equivalence",
+    "quadratic forms",
+    "norm principles",
+    "Tits indices"
+  ]
+}

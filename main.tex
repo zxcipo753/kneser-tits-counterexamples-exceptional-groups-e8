@@ -1,0 +1,1003 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=445pt,textheight=662pt,centering,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Counterexamples to the Kneser--Tits conjecture in type E8 and vanishing of exceptional Whitehead groups},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Algebraic groups and R-equivalence},bookmarksnumbered=true}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\cdtwo}{\operatorname{cd}_2}
+\newcommand{\secno}[1]{\S\ref{sec:#1}}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\lref}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\kbar}{k^{\times 2}}
+\newcommand{\sq}{\mathbb F_2}
+\newcommand{\stat}[1]{\par\medskip\noindent\textit{#1.}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{\small\scshape Qian Peng and Peiwei Wu}{\small\scshape Kneser--Tits counterexamples in type \(E_8\)}
+\title{\LARGE Counterexamples to the Kneser--Tits conjecture\\
+in type $E_8$ and vanishing of\\
+exceptional Whitehead groups}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Theorems A and E give, to our knowledge, the first counterexamples to the Kneser--Tits conjecture for simply connected isotropic exceptional groups, of Tits indices $E_{8,1}^{91}$ and $E_{8,1}^{133}$ over finitely generated extensions of $\mathbb C$ of transcendence degrees six and thirteen, respectively.
+For the first index the Whitehead group contains $(\mathbb Z/2)^r$ for arbitrarily large $r$ and can have infinite rank. For the second we exhibit independent classes in an elementary abelian quotient, which can likewise have infinite rank. The first obstruction compares three quadratic norms with a triquadratic norm. The second uses the Pfaffian on the minuscule variety of type $E_7$.
+Theorem~\ref{thm:B} proves vanishing for \({}^2E_{6,1}^{35}\) and $E_{7,1}^{48}$ over every field.
+In characteristic different from two and at $2$-cohomological dimension at most three, Theorems A and C give vanishing for $E_{8,1}^{91}$ and $E_{7,1}^{66}$. Theorem~\ref{thm:D} reduces the remaining index $E_{8,1}^{133}$ to the image of the simply connected anisotropic kernel.
+In characteristic two all isotropic exceptional cases have trivial Whitehead group if $[k:k^2]\le 2$.
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+For an isotropic simply connected group, can every rational point be written as a product of elements in unipotent radicals of rational parabolic subgroups?
+Platonov's examples for groups of type $A$ show how a division algebra can obstruct such a factorization \cite{Pl,G09}. For exceptional groups even the source of a possible obstruction is less apparent. The Tits--Weiss theorem settles the two indices with anisotropic kernel of type $E_6$ \cite{ACP,Th}. Parimala, Tignol and Weiss settle the rank-two index $E_{8,2}^{66}$ by studying similarities of twelve-dimensional forms \cite{PTW}. The answer changes at relative rank one in type $E_8$.
+
+To see why, consider first the parabolic at vertex 1. Its derived Levi is a spin group. Taking the quotient by the split centre of the Levi removes the \emph{entire} centre of that spin group, of order four. The quotient therefore detects a multiplier of a fourteen-dimensional quadratic form even when the image of the spin group is trivial. At vertex 8 the analogous calculation gives the adjoint group of type $E_7$. Here a square class can be detected by the failure of a norm identity on a twisted flag variety.
+
+\stat{Notation}
+Let $k$ be a field and $G$ an absolutely almost simple, simply connected, isotropic $k$-group. For each proper $k$-parabolic $P$, let $U_P$ be its unipotent radical. Put
+\[
+W(G,k)=G(k)/G(k)^+,\qquad
+ G(k)^+=\langle U_P(k)\mid P\text{ a proper }k\text{-parabolic}\rangle .
+\]
+We call $W(G,k)$ the Whitehead group of $G$. For an algebraic group $H$, write $RH(k)$ for the elements joined to $1$ by a rational map $\mathbb A^1_k\dashrightarrow H$ defined at $0$ and $1$. Products of paths show that one path suffices. Write $H(k)/R=H(k)/RH(k)$. A conclusion at a fixed field does not imply universal $R$-triviality.
+
+For a nonsingular quadratic form $q$ in characteristic different from two write
+\[
+\begin{aligned}
+ G(q)&=\{a\in k^\times\mid aq\simeq q\},\\
+ \operatorname{Hyp}(q)&=\langle N_{E/k}E^\times\mid E/k\text{ finite},\ q_E\text{ hyperbolic}\rangle,\\
+ H(q)&=k^{\times2}\operatorname{Hyp}(q).
+\end{aligned}
+\]
+We use signed discriminants and write $\langle\!\langle d\rangle\!\rangle=\langle1,-d\rangle$ and $\langle\!\langle d_1,\ldots,d_n\rangle\!\rangle=\bigotimes_i\langle\!\langle d_i\rangle\!\rangle$. Let $I$ be the fundamental ideal of the Witt ring. Membership in $I^3$ means even dimension, trivial signed discriminant and trivial Clifford invariant \cite{Sp}. Write $\cdtwo$ for cohomological dimension at 2. We use flat cohomology for group schemes so that Kummer classes also make sense in characteristic dividing the order of the centre.
+
+\begin{mainthm}\label{thm:A}
+Suppose $\operatorname{char} k\ne2$. If $G$ has index $E_{8,1}^{91}$, its anisotropic kernel is $\operatorname{Spin}(q)$ for an anisotropic fourteen-dimensional form $q\in I^3 k$, and
+\[
+ W(G,k)\simeq G(q)/H(q).
+\]
+Every such form occurs. If $\cdtwo k\le3$, then $W(G,k)=1$.
+For each $r\ge1$ there exist a finitely generated extension $k/\mathbb C$ of transcendence degree $4+2r$ and such a group $G$ with $(\mathbb Z/2)^r\subset W(G,k)$. Over a single extension of countably infinite transcendence degree the group can contain $\bigoplus_{j\ge1}\mathbb Z/2$.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:B}
+For the indices \({}^2E_{6,1}^{35}\) and $E_{7,1}^{48}$, one has $W(G,k)=1$ over every field.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:C}
+If $\operatorname{char} k\ne2$ and $\cdtwo k\le3$, then $W(G,k)=1$ for index $E_{7,1}^{66}$.
+\end{mainthm}
+
+Write $X_i(M)$ for the variety of parabolics of type $i$, with $i$ the omitted simple root. For an inner simply connected group $M$ of type $E_7$ put
+\[
+ \mathcal N_7(M)=\big\langle N_{E/k}(E^\times)\bmod \kbar
+ \ \big|\ [E:k]<\infty,\ X_7(M)(E)\ne\varnothing\big\rangle .
+\]
+The group in the numerator below is the kernel in the sense of pointed sets, for the map induced by the centre $\mu_2\hookrightarrow M$.
+
+\begin{mainthm}\label{thm:D}
+For index $E_{8,1}^{133}$ with simply connected anisotropic kernel $M$, one has $W(G,k)\simeq M_{\mathrm{ad}}(k)/R$. If $\operatorname{char} k\ne2$, there is an exact sequence
+\begin{equation}\label{eq:1}
+ M(k)/R\longrightarrow W(G,k)\longrightarrow
+ \frac{\ker[k^\times/\kbar\longrightarrow H^1(k,M)]}{\mathcal N_7(M)}
+ \longrightarrow 1 .
+\end{equation}
+If $\cdtwo k\le3$, then $\mathcal N_7(M)=k^\times/\kbar$, so the first arrow is surjective.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:E}
+For every $r\ge1$ there is a group of index $E_{8,1}^{133}$ over a finitely generated field of transcendence degree $5+8r$ over $\mathbb C$ for which the last quotient in \eqn{1} contains $r$ independent square classes. The quotient can also have infinite $\sq$-dimension over one field.
+\end{mainthm}
+
+In particular both indices in type $E_8$ give nontrivial Whitehead groups already at $r=1$. Theorem~\ref{thm:E} does not require a splitting of \eqn{1}. We make no claim that the two transcendence degrees are minimal.
+
+\stat{Relation to earlier work}
+Merkurjev's formula for proper projective similitudes \cite{Me96} turns the first question into a comparison of norms. Archita and Becher \cite[Corollary~7.5 and Theorem~8.8]{AB} constructed the fourteen-dimensional form used here and identified its norm obstruction over a valued field. Failure of universal $R$-triviality does not specify a field on which the quotient of points is nonzero. The quartic surface of Becher and Rasson \cite[Theorem~6.1]{BR} supplies such points after extension. In \secno{4} we prove the required assertions directly, using several surfaces simultaneously, and descend the obstructing multipliers to a finitely generated field. For the second index our starting point is the subgroup of type $A_7$ and the norm torus in Gille's work on rationality \cite[\S5.2]{G15}. We compute a quotient of rational points by tracking norms through two valuations in \secno{9}.
+
+The low-dimensional result of \v{C}esnavi\v{c}ius \cite{Ce} concerns fields of separable cohomological dimension at most two. Compare in particular his \S5 and the appendix of Bouthier and Scavia for the half-spin case. Our argument at $2$-cohomological dimension three must allow a vector algebra of index four. We compare zero-cycles with coefficients on two varieties and then construct paths to remove a scalar ambiguity. We use the published spinor-group comparison \cite{CMS} only in its stated range. None of the results of \cite{AB,BR,Ce} is needed as a premise.
+
+The indices in \secno{2} show that under the field hypotheses of Theorem~\ref{thm:C} the only remaining question is whether the first map in \eqn{1} has trivial image. Section~\ref{sec:10.1} describes its kernel. In characteristic two, \secno{10.3} proves full vanishing for $[k:k^2]\le2$. For $[k:k^2]=4$ it excludes $E_{8,1}^{91}$ and proves surjectivity from $M(k)/R$ for $E_{8,1}^{133}$.
+
+\section{Exceptional indices and central quotients}\label{sec:2}
+
+We use Bourbaki numbering \cite{Bou} and the classification in \cite{Tits,PS}. In $E_n$ the horizontal chain is $1,3,4,5,\ldots,n$, with 2 attached to 4. In $F_4$, 1 and 2 are long. In Table~\ref{tab:indices} a string in the second column is a set of absolute vertices. Relative rank counts star orbits in that set. A superscript in a Tits index counts the dimension of the anisotropic part of the centralizer, including its anisotropic central torus. The third column gives only the semisimple type. The fully circled quasi-split row is understood for every type, including ${}^2E_6$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Isotropic indices, with the fully circled cases understood.}\label{tab:indices}
+\medskip
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Type & Circled vertices & Derived type & Vanishing or result \\
+\midrule
+$G_2$ & full only & trivial & quasi-split \\
+$F_4$ & 4 & $B_3$ & \cite{CP}, \cite{G09} \\
+\addlinespace[2pt]
+${}^1E_6$ & 16 & $D_4$ & \cite{CP}, \cite{G09} \\
+ & 24 & $2A_2$ & \cite{CP}, \cite{G09} \\
+\addlinespace[2pt]
+${}^2E_6$ & 2 & ${}^2A_5$ & Theorem~\ref{thm:B} \\
+ & 16 & ${}^2D_4$ & \cite{Ga}, \cite{G09} \\
+ & 126 & ${}^2A_3$ & \cite{CP}, \cite{G09} \\
+ & 24 & $\operatorname{Res}_{K/k} A_2$ & \cite{CP}, \cite{G09} \\
+\addlinespace[2pt]
+$E_7$ & 1 & $D_6$ & Theorem~\ref{thm:C} \\
+ & 6 & $D_5+A_1$ & Theorem~\ref{thm:B} \\
+ & 7 & $E_6$ & \cite{ACP}, \cite{Th} \\
+ & 16 & $D_4+A_1$ & \cite{PR}, \cite{CP} \\
+ & 167 & $D_4$ & \cite{CP}, \cite{G09} \\
+ & 1346 & $3A_1$ & \cite{CP}, \cite{G09} \\
+\addlinespace[2pt]
+$E_8$ & 1 & $D_7$ & Theorem~\ref{thm:A} \\
+ & 8 & $E_7$ & Theorems D and E \\
+ & 18 & $D_6$ & \cite{PTW} \\
+ & 78 & $E_6$ & \cite{ACP}, \cite{Th} \\
+ & 1678 & $D_4$ & \cite{CP}, \cite{G09} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Here $K/k$ in the outer case is the diagram extension. Deleting the circled vertices gives the third column. For a quasi-split group a maximal torus in a Borel has a permutation basis of fundamental weights by simple connectedness. It is quasi-trivial, so the big cell is rational and the $R$-quotient is trivial. The additional test on the extended diagram \cite[Lemma~3]{PS} is to put back each circled orbit separately, including the affine vertex, and require opposition to preserve the orbit. Besides the rows above this leaves $G_2:2$, $F_4:1,12,14$, ${}^1E_6:2$, $E_7:13$. These fail the arithmetic conditions of \cite[Theorems~2 and 3]{PS}. In particular the literal single-orbit test also passes the set $12$ in $F_4$, since restoring 2 gives type $C_3$ and the other restored vertices are isolated.
+
+For $F_4:12$ the residual $A_2$ is impossible since the restriction of $\alpha_2$ kills twice a generating class of exponent dividing three. For $G_2:2$ the restriction kills three times the $A_1$ class, so it vanishes. For $F_4:1$ it kills the long-end weight of $C_3$, a generator, and for $F_4:14$ the short-end spin weight of $B_2$. The vector algebra of the corresponding symplectic group then splits, forcing isotropy. For ${}^1E_6:2$ and $E_7:13$ the residual inner $A_5$ division algebra would have exponent dividing three and two respectively, by restricting $\alpha_2$ and $\alpha_3$. Neither is possible for index six since index and exponent have the same prime factors.
+
+The outer action exchanges $1,6$ and $3,5$. Thus the two $D_4$ cases for $E_6$ give ${}^1E_{6,2}^{28}$ and ${}^2E_{6,1}^{29}$. For $E_{7,2}^{31}$, adding back either circle gives the connected rank-one pieces of types $D_5,D_6$, with vector algebras respectively split and of index at most two by \cite{PS} (see also the weight test below). Apply \cite[Theorems~3.2 and 6.1]{G09}. The two rank-two cases of $E_8$ have different kernels, of types $D_6$ and $E_6$.
+
+In the rank-one $F_4$ case, in characteristic different from 2 and 3, the reduced Albert algebra has an anisotropic octonion norm. In the usual notation $f_3\ne0$ and $f_5=g_3=0$ \cite{SV}, \cite{KMRT}, \cite{GMS}. Reducedness alone would allow the compact real form. The norm isometry group of a division Albert algebra is anisotropic of inner type $E_6$, since a nonzero weight of a split torus in its faithful cubic representation would give a nonzero vector of norm zero.
+
+\subsection{The Levi calculation}\label{sec:2.1}
+
+By the Margulis--Gille comparison \cite[Theorem~7.2]{G09}, $W(G,k)=G(k)/R$. For an infinite field, let $S$ be a maximal split torus. The Levi $L=Z_G(S)$ of a minimal parabolic induces an isomorphism
+\[
+L(k)/R \ \xrightarrow{\ \sim\ }\ G(k)/R .
+\]
+Indeed, by \cite{BT} the big cell is $U^-LU$, with the two unipotent factors split and rational. Two translates of the cell intersect in a rational point by density of points of a connected reductive group over an infinite field. Thus every element is a product of cell elements and their inverses. A rational path between two Levi elements lies generically in the cell, and projection to $L$ preserves its endpoints. Likewise $L(k)/R\to (L/S)(k)/R$ is an isomorphism. The kernel torus is split, and paths lift over the semilocal ring of the two endpoints since its Picard group vanishes. Finite fields have only the quasi-split cases.
+
+In each row of Table~\ref{tab:levi} the circle is a single fixed node $i$. Then $M=L_{\mathrm{der}}$ is simply connected, $S=Z(L)^\circ_{\mathrm{red}}$ in the torus sense, and
+\[
+L/S=M/C,\qquad C=M\cap S .
+\]
+To compute $C$, write the primitive cocharacter of $S$ in the simple coroot basis as $c$. It satisfies $\langle\alpha_j,c\rangle=0$ off $i$. The image of $c$ in the cocharacter lattice modulo the Levi coroot lattice is $c_i$ times a generator. Thus $C=\mu_{c_i}$, and the restriction to $C$ of the $j$-th Levi fundamental weight is $c_j\bmod c_i$. Indeed $S\to L/M$ is the $c_i$-power map. Restricting an ambient fundamental weight to $S$ evaluates it on $c$, and restriction to the kernel reduces this exponent modulo $c_i$. This computes $C$ as a group scheme. In the outer row the cocharacter is star invariant.
+
+For instance, deleting vertex 1 of $E_8$ leaves a chain ending at 8 and a fork with tips 2 and 3. The equations $2c_j=\sum_{h\sim j}c_h$ for $j\ne1$ give $c_7=2c_8$, $c_6=3c_8$, $c_5=4c_8$, $c_4=5c_8$, $c_2=5c_8/2$, $c_3=7c_8/2$ and $c_1=2c_8$. Primitivity forces $c_8=2$. Thus $c_1=4$, and the two spin weights have residues 1 and 3. The same equations with the corresponding vertex omitted give the remaining rows.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The five rank-one Levi quotients.}\label{tab:levi}
+\medskip
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Type and vertex & Primitive cocharacter $c$ & $C$ & Quotient $M/C$ \\
+\midrule
+${}^2E_6,2$ & $1,2,2,3,2,1$ & $\mu_2$ & $\mathrm{SU}_6/\mu_2$ \\
+$E_7,6$ & $2,3,4,6,5,4,2$ & $\mu_4$ & graph quotient in \secno{6} \\
+$E_7,1$ & $2,2,3,4,3,2,1$ & $\mu_2$ & half-spin \\
+$E_8,1$ & $4,5,7,10,8,6,4,2$ & $\mu_4$ & adjoint $D_7$ \\
+$E_8,8$ & $2,3,4,6,5,4,3,2$ & $\mu_2$ & adjoint $E_7$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The Tits-algebra test \cite[Theorem~2]{PS} says that the restriction of $\alpha_i$ to the derived Levi has zero Tits class. It is minus the sum of the weights at the neighbours of $i$ in these simply laced diagrams. In the order of the table, it kills the middle $A_5$ class, equates the $D_5$ half-spin and $A_1$ classes up to sign, kills the $D_6$ half-spin class at 3, kills a generator of the $D_7$ centre's character group, and kills the minuscule $E_7$ class. For $E_{7,2}^{31}$ the same test kills the $D_4$ weight at 3 and equates the one at 5 to the quaternion class at 7. On restoring 1, the new $D_5$ vector weight at 1 is twice a half-spin weight and the latter has order at most two. On restoring 6, the $D_6$ vector weight at 7 has the quaternion class.
+
+All simple regular root inclusions here have Rost multiplier one. Indeed the normalized invariant integral quadratic form on coroots has value one on a short coroot, and the values restrict unchanged on each simply laced subdiagram. The $B_3$ in $F_4$ contains a long root of $F_4$, so the same test works. This is the root-datum rule of \cite{GMS}.
+
+For $\pi:M\to B=M/C$, let
+\[
+D_\pi(k)=\delta B(k)=\ker[H^1(k,C)\to H^1(k,M)],
+ \qquad D_\pi^R(k)=\delta(RB(k)).
+\]
+Here $\delta$ is the central connecting map. The exact sequence and the norm inclusion of \cite[II.1.3,~II.3.2]{G97} give
+\begin{equation}\label{eq:2}
+\begin{gathered}
+ M(k)/R\longrightarrow W(G,k)\longrightarrow D_\pi(k)/D_\pi^R(k)\longrightarrow1,\\
+ N_{E/k}D_\pi^R(E)\subset D_\pi^R(k).
+\end{gathered}
+\end{equation}
+To see exactness directly, if $\delta(b)$ is the boundary of an element $b_0\in RB(k)$, then $bb_0^{-1}$ lifts to $M(k)$. Conversely any lift has zero boundary. In the second formula $E/k$ is finite. This is a norm statement about \emph{boundaries of paths}. It provides no general transfer on $M(k)/R$. Since $M$ is anisotropic, its subgroup generated by parabolic radicals is trivial. The map $W(M,k)=M(k)\to W(G,k)$ need not be onto. In the examples of \secno{4} it is zero with nonzero target, since it factors through the rational group $\mathrm{SO}(q)$.
+
+We use a change of characteristic only for assertions uniform in the field. Over a complete Cohen DVR lift the group by \cite[XXIV,~\S8]{SGA3}. The relative schemes of parabolics of given type are smooth and proper, and the diagram action is unramified. Hensel lifting and the valuative criterion preserve exactly the possible types, hence the index. By \cite[Corollary~7.3 and Remark 7.4]{G09} the two Whitehead groups are isomorphic. Thus it suffices to prove Theorem~\ref{thm:B} in characteristic zero. It does not preserve a bound of three on cohomological dimension.
+
+\section{The orthogonal quotient in dimension fourteen}\label{sec:3}
+
+For $E_{8,1}^{91}$ the last spin weight of $D_7$ generates its character group modulo roots, which has order four. By \secno{2} both the vector algebra and the Clifford components split. By the classification of groups of type $D$ \cite{KMRT} the derived Levi is $\operatorname{Spin}(q)$ for a 14-dimensional anisotropic $q\in I^3$. Its quotient by $C$ is $\mathrm{PGO}^+(q)$. Merkurjev's theorem \cite[Theorem~1]{Me96} gives
+\begin{equation}\label{eq:3}
+W(G,k)\simeq\mathrm{PGO}^+(q)(k)/R\simeq G(q)/H(q).
+\end{equation}
+The map in the second isomorphism takes a proper projective similitude to its multiplier modulo $H(q)$. All multipliers occur on proper similitudes since a reflection corrects the component. Conversely, relative to the split form of dimension 14 the oriented form $q$ gives an $\mathrm{SO}_{14}$-torsor lifting to $\mathrm{Spin}_{14}$ by its vanishing Clifford invariant. Twist the split simply connected $E_8$ by this cocycle through the derived Levi at node 1. The split central torus and parabolic descend, and the derived centralizer is $\operatorname{Spin}(q)$. Its anisotropy implies maximality of the split torus, proving the asserted index. This argument does not require a classification of $E_8$-torsors by invariants.
+
+\begin{lemma}\label{lem:3.1}
+If $\cdtwo k\le3$ and $\operatorname{char} k\ne2$, then for every finite $E/k$ and every form $f\in I^3E$,
+\[
+H(f)=G(f)=E^\times .
+\]
+\end{lemma}
+
+\begin{proof}
+The norm residue theorem and the Milnor conjecture for quadratic forms \cite{Voe,OVV,Sp} give $I^4E=I^5E=\cdots$, hence $I^4E=0$ by the Arason--Pfister dimension theorem. The dimension bound persists under finite extensions, including purely inseparable extensions. Therefore $\langle1,-a\rangle f=0$ in the Witt ring for every $a\ne0$, giving the second equality.
+
+Induct on anisotropic dimension, the hyperbolic case being immediate. Scale the anisotropic part to represent 1. It now represents every $a$. The values $1$ and a nonsquare $a$ are represented by independent vectors, spanning a nonsingular plane $\langle 1,-d\rangle$. In an orthogonal basis beginning with the unit vector, $a=x^2-dy^2$. The extension $E'=E(\sqrt d)$ lowers the anisotropic dimension and $a=N_{E'/E}b$ for $b=x+y\sqrt d$. By induction $b$ is a square times a product of hyperbolizing norms. Take norms and use transitivity. Squares already belong to $H(f)$.
+\end{proof}
+
+This proves the vanishing assertion in Theorem~\ref{thm:A} without assuming $u(k)\le8$. The stronger $u$-bound, when available, rules out the index altogether.
+
+\section{Independent Whitehead classes from three quadratic norms}\label{sec:4}
+
+We first produce $r$ common norms with independent images modulo joint norms. Three Laurent variables then separate the seven nontrivial quadratic characters into different Witt residues. The quartic in \eqn{5} comes from \cite[Theorem~6.1]{BR}, and the form in \eqn{6} and its norm calculation from \cite[Corollary~7.5]{AB}. We include the proofs, in particular the argument for ramified hyperbolizing fields.
+
+\subsection{Common norms versus joint norms}\label{sec:4.1}
+
+Over any field $F$ of characteristic different from two and for independent $a,b,c$ modulo squares put
+\begin{equation}\label{eq:4}
+F_\triangle=F(\sqrt a,\sqrt b,\sqrt c),\qquad
+ \Lambda(F)=
+ \frac{\bigcap_{d=a,b,c} N_{F(\sqrt d)/F}F(\sqrt d)^\times}
+ {F^{\times2}N_{F_\triangle/F}F_\triangle^\times}.
+\end{equation}
+Being a norm for each of the three generators implies being a norm for every nontrivial product, by bilinearity of the quaternion symbol and its norm criterion.
+
+We will also use the following elementary fact in rank at most two. For independent $d,e$, if $z=N(x+y\sqrt d)=N(u+v\sqrt e)$ is nonsquare, write $A=x+y\sqrt d,\ B=u+v\sqrt e$. Then
+\[
+N_{F(\sqrt d,\sqrt e)/F(\sqrt d)}(A+B)
+ = A^2+2uA+z=2(x+u)A .
+\]
+Here $x+u\ne0$, since otherwise $dy^2=ev^2$ with $y,v\ne0$. Taking the second norm gives $z$ times a square. Thus common norms are joint norms modulo squares in ranks zero, one and two. This is the biquadratic calculation of \cite[Lemma~2.13]{PTW}.
+
+Fix $F_0=\mathbb C(s)$, $a=s,\ b=s-1,\ c=s-2$. Valuations at the three zeros prove independence. Let
+\[
+p(Z)=Z^4-2(a+b)Z^2+(a-b)^2
+ =\prod_{\epsilon,\eta=\pm1}(Z-\epsilon\sqrt a-\eta\sqrt b).
+\]
+Take $F$ to be the function field over $F_0$ of the product of $r$ surfaces
+\begin{equation}\label{eq:5}
+X_j^2-cY_j^2=p_j,\qquad p_j=p(Z_j),\quad 1\le j\le r .
+\end{equation}
+Over $F_{0,\triangle}=F_0(\sqrt a,\sqrt b,\sqrt c)$ the generic coordinates are $Z_j,U_j=X_j+\sqrt cY_j$ with conjugate $p_j/U_j$. The product is geometrically integral (the open subsets $p_j\ne0$ are dense also after scalar extension, by the displayed norm equations). Thus $F_\triangle/F$ still has group $\Gamma=(\mathbb Z/2)^3$. Each $p_j$ is the norm of $Z_j-\sqrt a-\sqrt b$ from the biquadratic subfield and is a norm from $F(\sqrt c)$ by \eqn{5}.
+Transitivity supplies the two remaining quadratic norm conditions.
+
+\begin{lemma}\label{lem:4.1}
+The $p_j$ are independent in $\Lambda(F)$.
+\end{lemma}
+
+\begin{proof}
+In $F_\triangle$ take the factorial ring
+\[
+B=F_{0,\triangle}[Z_j,U_j,U_j^{-1},p_j^{-1}\mid 1\le j\le r].
+\]
+Its units modulo constants are freely generated block by block by $U_j$ and the four linear factors $\ell_{j,i}$ of $p_j$. The group permutes the four factors regularly through its first two coordinates. The pure third flip $\gamma$ sends $U_j$ to $p_j/U_j$. The ring is stable.
+
+Write $N=\prod_{\sigma\in\Gamma}\sigma$ multiplicatively. Suppose $Nm$ is a unit times a square in the fraction field. We show that $Nm$ is a constant times a square there. Norms of units have this property, since $N\ell_{j,i}=p_j^2$ and $NU_j=p_j^4$. Factor $m$, allowing negative exponents. In each free prime orbit the sum of exponents is even, by taking the divisor of $Nm$ modulo 2. Replacing all generators of these primes by translates of a single generator only introduces units, and their norms agree. Thus free orbits contribute squares up to norms of units.
+
+For any remaining prime choose a generator $f$ and a nonidentity $\tau$ stabilizing its ideal. Write $\tau f=wf$, with $w$ a unit and $w\tau w=1$. For a complement $P$ to $\langle\tau\rangle$,
+\[
+Nf=(N_Pf)^2 N_Pw.
+\]
+If $\tau\ne\gamma$, choose $P$ containing $\gamma$. Then $N_P$ sends each linear factor to a square and $U_j$ to $p_j^2$. If $\tau=\gamma$, write the exponents of $w$ in one block as $m_i$ on the four factors and $n$ on $U_j$. The cocycle equality gives $2m_i+n=0$ for each $i$. All $m_i$ coincide, and the subgroup generated by the first two flips multiplies these invariant exponents by four. Hence $N_Pw$ is a constant times a square in either case.
+
+A nonempty product of distinct $p_j$ is not a constant times a square in the rational field $F_{0,\triangle}(Z_j,U_j)$, by the simple zeros at its linear factors \emph{before} localization. If it were $Nm$ times a square in $F$, the hypothesis just used would hold in $B$, a contradiction.
+\end{proof}
+
+\subsection{A valued form and all its hyperbolizing norms}\label{sec:4.2}
+
+Now let $F$ be any characteristic-zero field with the three independent classes $a_i=a,b,c$. Put
+\begin{equation}\label{eq:6}
+K=F((t_1))((t_2))((t_3)),\quad
+ t_I=\prod_{i\in I}t_i,\quad a_I=\prod_{i\in I}a_i,\qquad
+ q=\mathop{\perp}_{\emptyset\ne I\subset\{1,2,3\}}
+                    t_I\langle1,-a_I\rangle .
+\end{equation}
+The composed Henselian valuation has group $\mathbb Z^3$ with the last coordinate tested first. Adding a hyperbolic plane to $q$ gives the difference of
+$\langle\!\langle-t_1,-t_2,-t_3\rangle\!\rangle$ and
+$\langle\!\langle-a_1t_1,-a_2t_2,-a_3t_3\rangle\!\rangle$.
+Thus $q\in I^3$. Its seven binary residues are anisotropic in seven different value classes modulo 2. The leading term of a nonzero vector cannot cancel, so $q$ is anisotropic.
+
+\begin{lemma}\label{lem:4.2}
+Inclusion of constants induces an isomorphism
+\begin{equation}\label{eq:7}
+\Lambda(F)\simeq G(q)/H(q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the ramification argument because checking only constant extensions in $\operatorname{Hyp}$ would be insufficient. For any finite $l/F$ put $U=l((t_1))((t_2))((t_3))$ and
+\[
+V=(\mathbb F_2)^3,\qquad T=\ker(V\to l^\times/l^{\times2},\ I\mapsto a_I).
+\]
+By successive residue decompositions \cite{Sp} the nonzero Witt residues of $q_U$ have support $V\setminus T$. Every square class over $U$ is $t_J b_0$ with $b_0\in l^\times$. A similarity must translate the support to itself. Its complement $T$ is a subspace, so $J+T=T$ forces $J\in T$. For such $J$ the paired binary residues have the same parameter modulo squares. Comparing them shows exactly that $b_0$ is a norm for each nonsquare $a_i$ over $l$, since a binary norm form has as multipliers its represented nonzero values. Conversely, the quaternion symbol identity $(b_0,a_I)=\sum_{i\in I}(b_0,a_i)$ gives the norm condition for every nonzero residue. The binary residues then agree after translation, so Witt cancellation gives an isometry. For $l=F$ we get the numerator of \eqn{4} modulo squares. The denominator maps to $H(q)$ since $F_\triangle((t_1))((t_2))((t_3))$ hyperbolizes $q$.
+
+Conversely let $L/K$ be finite hyperbolizing with final residue $l$. A primitive element of $l/F$ lifts by Hensel's lemma on its separable minimal polynomial, embedding $U=Kl$ in $L$. The degree of this constant extension is $[l:F]$ by residue degree and the polynomial bound. The extension $L/U$ is totally ramified of degree $e=[\Gamma_L:\Gamma_U]$ by the defectless equality in residue characteristic zero \cite{Val}. For $y\in L^\times$ put $b=N_{L/U}y$. As $q_L$ is hyperbolic, $y$ is a similarity factor of $q_L$. By Scharlau's norm principle \cite{Lam} $b\in G(q_U)$.
+
+If $T\ne0$, the residual rank is at most two. Write $b\equiv t_J b_0$ modulo squares as above. The degree $[l:F]$ is even because $l$ contains some $F(\sqrt{a_I})$ for $I\ne0$. The monomial disappears modulo squares on taking the norm to $K$. By \secno{4.1}, $b_0$ is modulo squares a norm from $lF_\triangle/l$. Its norm down to $F$ therefore factors modulo squares through $F_\triangle/F$, as required. Indeed the two towers from $lF_\triangle$ to $F$ through $l$ and through $F_\triangle$ have the same total norm.
+
+Suppose $T=0$. Then $v(b)=e v(y)\in2\Gamma_U$. Also $e$ is even, since the anisotropic $q_U$ cannot become hyperbolic in odd degree. Let $n$ be the order of $v(y)$ modulo $\Gamma_U$. Choose $d\in U^\times$ with $v(d)=nv(y)$ and with $y^n/d$ of residue one, possible since the residue fields agree. As the residue characteristic is zero, this unit has an $n$-th root of residue one, itself a square by Hensel's lemma. Replacing $y$ modulo squares we have $y^n=d$. Then $[U(y):U]=n$ by the value-group lower bound and the polynomial upper bound. Thus
+\[
+b\equiv ((-1)^{n-1}d)^{e/n}\pmod{U^{\times2}} .
+\]
+If $e/n$ were odd, $n$ would be even and $nv(y)\in2\Gamma_U$. Torsion freeness gives $(n/2)v(y)\in\Gamma_U$, contradicting minimality. Hence $b$ is a square. This proves the reverse inclusion for every generator and completes \eqn{7}.
+\end{proof}
+
+\subsection{Descent to a finitely generated field}\label{sec:4.3}
+
+Use \eqn{5} and take $k=F(t_1,t_2,t_3)$. Formula \eqn{6} is defined over $k$ and stays anisotropic over $K$. Each $p_j$ is a multiplier already over $k$, by applying binary multiplication to each summand, using \secno{4.1}. Every product relation modulo $H(q_k)$ remains one over $K$. In characteristic zero the tensor product of a finite extension with $K$ is a product of fields, each of which still hyperbolizes the form if the original extension did. The determinant defining the norm becomes the product of the corresponding determinants. Lemmas 4.1 and 4.2 exclude every nonempty relation. Twisting as in \secno{3} gives the required simply connected $G$. The field has transcendence degree $1+2r+3$, which equals its cohomological dimension by \cite{Se}. For a countable product take the directed union of the function fields of the finite products. A relation involves finitely many entries, extensions, norms and hyperbolic bases and would descend to a finite stage. As the quotient has exponent two, this proves Theorem~\ref{thm:A}.
+
+\section{The unitary case}\label{sec:5}
+
+We prove the assertion of Theorem~\ref{thm:B} for $ {}^2E_{6,1}^{35}$. We work in characteristic zero. By \secno{2} and \cite{KMRT}, $M=\mathrm{SU}(A,\sigma)$, where $A$ has degree six over the quadratic diagram field $K/k$, $\sigma$ is unitary and the middle Tits algebra is split. Over $K$ the last condition gives $3[A]=0$, so $\operatorname{ind} A=1$ or 3.
+
+We first compute the quotient of the simply connected group. Adding hyperbolic planes to the hermitian form over the underlying division algebra preserves $\mathrm{SU}(k)/R$ \cite[Corollary~6.7]{CMU}. In the isotropic range \cite[Corollary~5.6]{CMU} identifies the quotient with reduced unitary $K_1$, namely the elements of the division algebra with reduced norm in $k^\times$ modulo the group generated by invertible symmetric elements. In index one the quotient is trivial. In index three let $x$ have reduced norm $a\in k^\times$, and let $\tau$ be the unitary involution on the division representative. The symmetric element $a(x\tau(x))^{-1}$ has reduced norm $a^3/a^2=a$. By Wang's theorem \cite{Wang} the ratio of $x$ to that element is in the commutator subgroup, which is contained in the subgroup generated by symmetric elements by \cite{Ya}, \cite[Proposition~17.26]{KMRT}. Thus $M(k)/R=1$. This step concerns the simply connected unitary group, while we require its central quotient.
+
+Here $B=M/\mu_2$. Choose an odd-degree extension $F/k$ splitting $A$ over $KF$. Indeed take a finite Galois extension of $k$ containing $K$ and splitting $A$ and take the fixed field of a Sylow 2-subgroup. The degree of the chosen Galois extension over $KF$ is a power of two. Hence the index over $KF$ divides both that degree and three, and is one. We prove $D_\pi(F)=D_\pi^R(F)$. For $u\in D_\pi(k)$ its restriction belongs to $D_\pi(F)$. Thus by \eqn{2} and $N_{F/k}\operatorname{res}(u)=u^{[F:k]}$ on square classes this suffices.
+
+Over $F$ write $M_F=\mathrm{SU}(h)$ with $h=\langle d_1,\dots,d_6\rangle$ hermitian for $KF=F(\sqrt d)$. The middle Tits algebra is the discriminant algebra, with class $(d,-\prod d_i)$ \cite{KMRT}. Hence
+\[
+q(x)=h(x,x)=\langle1,-d\rangle\otimes\langle d_1,\ldots,d_6\rangle
+         \quad\text{belongs to }I^3F .
+\]
+Indeed the degree-two invariant of this product is the displayed quaternion class. Form the group of unitary similitudes $g$ with multiplier $a$ and $\det_{KF}g=a^3$. Geometrically $g=\lambda u$ with $\lambda^2=a$ and $u\in\mathrm{SU}(h)$. Quotienting by scalar $\mathbb G_m$ gives $B_F$, and Hilbert 90 lifts every rational point. The boundary in $F^\times/F^{\times2}$ is $a$ by the square-root description. In particular it is represented by a multiplier of $q$.
+
+Since $\dim q=12$ and $q\in I^3F$, \cite[Corollary~2.17]{PTW} gives $G(q)=\operatorname{Hyp}(q)$. For any finite $E/F$ with $q_E$ hyperbolic, $h_E$ is hyperbolic if the centre remains a field. Indeed an isotropic vector is common to the two forms, and removing a hermitian hyperbolic plane removes two quadratic hyperbolic planes. Iterate. In a hyperbolic basis $\operatorname{diag}(tI_3,I_3)$ gives a cocharacter of the similitude group above with multiplier $t$. In the exchange case use the pair $(g,tg^{-{\mathrm{tr}}})$ for this same diagonal $g$, in dual bases. In either case the image in $B(E)$ of any value of the cocharacter is $R$-trivial and has boundary that value modulo squares. By \eqn{2}, all the generating norms belong to $D_\pi^R(F)$. Thus $D_\pi(F)=D_\pi^R(F)$. Odd-degree descent and $M(k)/R=1$ give $W(G,k)=1$, and \secno{2} removes the characteristic restriction.
+
+\section{A graph of central subgroups in type \texorpdfstring{$E_7$}{E7}}\label{sec:6}
+
+For index $E_{7,1}^{48}$ we again start in characteristic zero. The $A_1$ factor is $\mathrm{SL}_1(D)$ for a quaternion division algebra $D$. A half-spin weight of $D_5$ has Tits class $[D]$ by \secno{2}. The vector weight is twice that weight modulo roots, so the vector algebra splits. We have
+\[
+M=\operatorname{Spin}(q)\times\mathrm{SL}_1(D),\qquad
+ \dim q=10,\quad q\text{ anisotropic},\quad q\in I^2,\quad e_2(q)=[D].
+\]
+The weights at vertices 5 and 7 restrict on $C=\mu_4$ by exponents 5 and 2. Hence $C$ is the graph of the squaring map on the spin centre with values in $\mu_2$, and
+\begin{equation}\label{eq:8}
+1\longrightarrow \mathrm{SL}_1(D)\longrightarrow B=M/C
+       \xrightarrow{p}\mathrm{PGO}^+(q)\longrightarrow1 .
+\end{equation}
+Over any extension $F/k$ the obstruction to lifting a proper projective similitude of multiplier $a$ is the class of $a$ in $F^\times/\operatorname{Nrd}(D_F^\times)$. Indeed push the central spin boundary along $\mu_4\to\mu_2$. This is the boundary for $\mathrm{SO}\to\mathrm{PGO}^+$, given by dividing a representative by $\sqrt a$. Its further image in $H^1(F,\mathrm{SL}_1(D_F))$ is the reduced-norm class, by the diagram with the scalar inclusion into $\mathrm{GL}_1(D)$ and the square map on scalars. Inverting the cocycle in the graph makes no difference for $\mu_2$.
+
+A shared binary subform gives a ten-dimensional analogue of the eight-dimensional decomposition in \cite[Lemma~2.11]{PTW}. Let $N$ be the norm form of $D$ and choose any quadratic subfield $k(\sqrt d)$ of $D$. Over this extension $q$ belongs to $I^3$ and is isotropic by the ten-dimensional gap \cite[Proposition~2.10]{PTW}. Writing an isotropic vector $x+\sqrt d\,y$ gives $x\perp y$ and $q(x)=-d q(y)$. Anisotropy over $k$ implies that $q$ contains $b\langle1,-d\rangle$, $b=q(y)\ne0$. The same plane occurs in $bN$. Thus
+\[
+[q]=[bN]+[\psi],\qquad
+                 \psi\in I^3,\quad\dim\psi_{\mathrm{an}}\le10 .
+\]
+The dimension bound follows by cancelling the common plane in $q-bN$. If the anisotropic dimension were ten, the gap theorem would give a contradiction. If it is positive it must therefore be eight by Arason--Pfister. By the equality case, $\psi$ is zero or similar in the Witt ring to a three-fold Pfister form.
+
+For any extension and any multiplier $a$, $\langle1,-a\rangle bN$ belongs to $I^4$, because it equals $-\langle1,-a\rangle\psi$ in the Witt ring. Its dimension is eight, so it is hyperbolic. Consequently $a$ is a multiplier of $N$, hence a reduced norm, and also a multiplier of the three-fold Pfister form if present. This argument survives scalar extension even when $q$ becomes isotropic. It proves surjectivity on points in \eqn{8} over every extension.
+
+For a nonsquare multiplier of an anisotropic Pfister form choose vectors of values 1 and $a$. Their plane gives a quadratic extension from which $a$ is a norm and over which the Pfister form becomes hyperbolic. Apply this to each nonzero Pfister summand over $k$. In case of two different extensions the calculation in \secno{4.1} replaces the two norms by a single compositum norm modulo squares. Over the compositum both summands are hyperbolic. If one summand is already hyperbolic, only the extension for the other one is needed. Thus $a\in H(q)$. By \cite{Me96} the target of \eqn{8} has trivial $R$-quotient over $k$.
+
+Surjectivity over the function field of the target gives a rational section on a dense open $\Omega$. The kernel is rational by the Cayley parametrization of norm-one quaternions. For any $b\in B(k)$, choose $x\in\Omega(k)$ with $xp(b)\in\Omega(k)$ by density. Join $x$ and $xp(b)$ by a rational path. The section lifts it at both ends, and its final point differs from the product of its first point with $b$ by a kernel element. Therefore $b\in RB(k)$. Section~\ref{sec:2} gives the result in every characteristic. This completes the proof of Theorem~\ref{thm:B}.
+
+\section{Norms and the adjoint group of type \texorpdfstring{$E_7$}{E7}}\label{sec:7}
+
+Throughout Sections~\ref{sec:7}--\ref{sec:8} the characteristic is different from two. Use $H^3(F)=H^3(F,\mathbb Q/\mathbb Z(2))$ with the usual logarithmic coefficients at the characteristic \cite{GPS}. For the $2$-primary part, the coefficient sequence and the norm residue theorem identify its $2$-torsion with degree-three mod-$2$ cohomology. Indeed $H^2(F,\mathbb Q_2/\mathbb Z_2(2))$ is divisible, since it is $K_2^M(F)\otimes\mathbb Q_2/\mathbb Z_2$.
+
+\begin{lemma}\label{lem:7.1}
+If $\cdtwo F\le3$, $\xi\in H^3(F)$ has 2-power order and $a\in F^\times$, there is a finite tower of quadratic extensions with top $L$ such that $\xi_L=0$ and $a\in N_{L/F}L^\times$. A tower of length zero is allowed.
+\end{lemma}
+
+\begin{proof}
+First suppose $\xi$ is a nonzero symbol. Its three-fold Pfister form is anisotropic and represents every nonzero scalar by $I^4=0$ and Pfister roundness. A nonsquare value $a$ gives a quadratic splitting field with $a$ a norm as in \secno{6}. For a square take any quadratic splitting field. For a sum of symbols, split the nonzero terms in succession, at each stage replacing the prescribed element by a norm preimage. The norm residue theorem covers every class killed by two. For a class of order $2^m$, first apply this to $2^{m-1}\xi$, then induct on the order over the new field. Transitivity of norm proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:7.2}
+Suppose $M$ is semisimple simply connected, $C=\mu_2$ is central and $B=M/C$. Put $P=(\mathbb G_m\times M)/\mu_2$ with diagonal kernel, and write $\rho([z,m])=z^2$. For a cocharacter $\nu$ let $\deg_\rho\nu$ be the exponent of $\rho\circ\nu$. With $E/k$ ranging over finite extensions, one has
+\begin{equation}\label{eq:9}
+D_\pi^R(k)=\big\langle N_{E/k}E^\times\bmod k^{\times2}
+ \ \big|\ \exists\,\nu:\mathbb G_{m,E}\to P_E,\ \deg_\rho\nu=1\big\rangle .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The projection $P\to B$ has kernel the scalar torus. For a lift $[z,m]$ the boundary of its image in $B$ is the class of $z^2$, since a choice of square root yields a lift to $M$. A degree-one cocharacter thus gives every boundary over its field by evaluation, so \eqn{2} proves one inclusion. Conversely lift a path from 1 in $B$ to $P$ over the semilocal ring at 0 and 1. Its multiplier $h(t)$ is in $\rho P(k(t))$, regular and invertible at both points. We use Merkurjev's polynomial index theorem \cite[Proposition~4.2 and Theorem 4.4]{MeN}. For each monic irreducible $f$ the valuation $\operatorname{ord}_f h$ is divisible by the index of $\rho$ over $k_f=k[t]/f$, the positive generator of the degrees of rational cocharacters. Since the scalar cocharacter has degree two, an odd valuation gives degree one there. Equivalently this follows by combining the two cocharacters in a maximal split torus, the scalar being central. Factoring $h(1)/h(0)$ modulo squares now suffices since
+\[
+f(t)/f(0)=N_{k_f/k}(1-t/\bar t)
+\]
+for the relevant factors. This proves \eqn{9}.
+\end{proof}
+
+\stat{Proof of Theorem~\ref{thm:D}}For $E_{8,1}^{133}$ the last row of \secno{2} gives $M$ of type $E_7$ with trivial Tits class and $B=M_{\mathrm{ad}}$. A degree-one cocharacter in \eqn{9} is equivalent to a cocharacter of $B$ nontrivial modulo the coroot lattice. Indeed the cocharacter lifts to $P$ because the kernel torus is split and the maximal split tori map onto one another with connected kernel. Its degree modulo two is its obstruction to lifting to $M$, and scalar cocharacters adjust the degree by two. Alternatively use the lattice obtained by adjoining the diagonal half-cocharacter to $\mathbb Z\oplus Q^\vee$.
+
+A dominant rational cocharacter is supported on circled vertices, and the fundamental coweight at a circled vertex of this inner adjoint group is defined over the field in a maximal split torus \cite{BT}. The nonzero fundamental coweights modulo coroots are those at $2,5,7$, by the Cartan matrix. The admissible rows of \secno{2} containing one of these all contain 7. Thus the condition is precisely $X_7(M)(E)\ne\varnothing$. Combining \eqn{2} and \eqn{9} proves \eqn{1}.
+
+Now assume $\cdtwo k\le3$ and fix $a\in k^\times$. Triviality of the Tits class lifts the inner twisting class to a torsor $\zeta$ under split simply connected $E_7$. Its Rost invariant has order dividing 12 \cite{GMS}. Apply \lref{7.1} to its $2$-primary part with prescribed norm $a$. Over the resulting extension $6r(\zeta_L)=0$ and the 2-part is the zero symbol. The criterion of \cite[Theorem~10.10]{GPS} requires exactly that $6r$ vanish and the mod-2 component be a symbol, allowing the zero symbol. Thus, $X_7(M)(L)\ne\varnothing$. Every prescribed $a$ therefore belongs to the norm subgroup in \eqn{1}. This proves Theorem~\ref{thm:D}. In particular the unresolved image in \eqn{1} cannot be detected by this multiplier test at $\cdtwo k\le3$.
+
+\section{The half-spin quotient}\label{sec:8}
+
+For Theorem~\ref{thm:C} assume $\cdtwo k\le3$ and $\operatorname{char} k\ne2$. We may assume $k$ infinite. The $D_6$ datum is
+\[
+M=\operatorname{Spin}(A,\sigma),\quad \deg A=12,\quad
+ \operatorname{disc}(\sigma)=1,\quad
+ [C_3]=0,\quad [C_2]=[A],
+\]
+where the two Clifford components are labelled by the two spin vertices 3 and 2 in the ambient diagram. The vector vertex is 7. The class of $A$ has exponent dividing two, hence its index $d$ divides four. Write $D$ for its division representative. By \secno{2} the central subgroup $C$ acts nontrivially on the vector and on weight 3, trivially on weight 2. We first treat the multiplier in \eqn{2}, then the possibly invisible image of $M$.
+
+\subsection{Norms that reduce the index}\label{sec:8.1}
+
+For $d=4$ let $f$ be an Albert form of the biquaternion division algebra $D$ \cite{KMRT}. It has dimension six, trivial discriminant and Clifford class $[D]$. We prove the following inclusion for later use without a bound on $\cdtwo k$.
+
+\begin{lemma}\label{lem:8.1}
+For a biquaternion division algebra $D$ in characteristic different from two,
+\begin{equation}\label{eq:10}
+\{a\in k^\times\mid a^2\in\operatorname{Nrd}D^\times\}
+ \ \subset\
+ \langle N_{E/k}E^\times\mid [E:k]=2,\ \operatorname{ind}D_E\le2\rangle .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The left side is the spinor norm image of the even Clifford group of $f$. Under $D_3=A_3$, $\operatorname{Spin}(f)=\mathrm{SL}_1(D)$ \cite{KMRT}. The central product of this group with $\mathbb G_m$ over $\mu_2$ maps by $[z,u]\mapsto(zu,z^2)$ isomorphically onto $\{(x,a):\operatorname{Nrd}x=a^2\}$, as is seen after adjoining a square root of $a$. The second coordinate is the Clifford norm. By Cartan--Dieudonn\'e it is generated by squares and products of two nonzero values of $f$. The form is anisotropic, since isotropy reduces its Clifford class to that of a form of dimension at most four in $I^2$, of index at most two. Independent vectors span a plane $b\langle1,-e\rangle$. The product of the values is a norm from $k(\sqrt e)$, and over this extension $f$ is isotropic. Dependent vectors give squares, norms from any one of these extensions. This proves \eqn{10}.
+\end{proof}
+
+If $a\bmod k^{\times2}\in D_\pi(k)$, map $B=M/C$ to the adjoint group. The vector representation identifies the induced boundary for $\mathrm{SO}(A,\sigma)\to\mathrm{PGO}^+(A,\sigma)$ with the same class, since $C$ acts by the sign on vectors. Lifting to a proper similitude by Hilbert 90 and scaling gives multiplier $a$. Its reduced norm is $a^6$, so $a^6\in\operatorname{Nrd}D^\times$ by Morita invariance. For $d=4$, $a^4=\operatorname{Nrd}_D(a)$, giving \eqn{10} for this $a$.
+
+It remains to show that over any finite extension $F/k$ with $d_F\le2$ \emph{every} square class belongs to $D_\pi^R(F)$. In that range \cite[Corollary~2.3 and Theorem 4.1(i)]{QT} give the Arason invariant
+\[
+e_3(\sigma_F)\in H^3(F)/(F^\times\cdot[A_F])
+\]
+killed by two, whose vanishing is equivalent to hyperbolicity. A representative is killed by four since the indeterminacy is killed by two. \lref{7.1} gives, for any prescribed scalar, a finite extension with the scalar a norm and the involution hyperbolic.
+
+Over this extension vertex 3 is circled. For split algebra both half-spin vertices are circled. For nonsplit algebra a hyperbolic ideal supplies a maximal isotropic ideal of reduced dimension six. It lies in the component with split Tits algebra, which is uniquely vertex 3 since the other has class $[A]$. The fundamental coweight there pairs with the vector, the same spin weight and the other spin weight by $1/2,6/4,4/4$, respectively. Its class is therefore the generator of the allowed enlargement of the cocharacter lattice from $M$ to $B$. It is a rational cocharacter of $B$, by the circled-vertex rule or the lattice argument in \secno{7}. Its boundary takes every square class. Indeed its composition with the covering boundary is the Kummer map, since its cocharacter lifts after doubling and does not lift before doubling. Apply \eqn{2} first down to $F$, and in index four again using \eqn{10}. This proves
+\begin{equation}\label{eq:11}
+D_\pi(k)=D_\pi^R(k).
+\end{equation}
+
+\subsection{Zero-cycles on the involution variety}\label{sec:8.2}
+
+It remains to treat $M(k)/R$. The difficulty with applying \cite[Theorem~6.5]{CMS} directly is its index-at-most-two hypothesis. The involution variety $X$ parametrizes isotropic right ideals of reduced dimension one. A point splits the algebra, so in index four its closed point degrees are divisible by four, even though scalar Clifford norms have degree two. We separate cycle norms from scalar paths.
+
+For a proper variety $Z$, write $A_0(Z,K_1)$ for the cokernel of the tame symbols from $K_2^M$ of the function fields of integral curves to the direct sum of the multiplicative groups of the closed point fields. On normalizations push down by field norms. We use the \emph{unreduced} group, with norm $N_Z$ to $k^\times$. Proper pushforward, base field transfers, compatibility of residues with transfer and the projection formula are as in \cite{Ro}. Write $Y=\operatorname{SB}(D)$.
+
+\begin{lemma}\label{lem:8.2}
+The norm on $A_0(X,K_1)$ is injective with image $\operatorname{Nrd}D^\times$.
+\end{lemma}
+
+\begin{proof}\textit{Step 1. Finite splitting fields.} Over a finite extension $E/k$ splitting $A$, the variety $X_E$ is the quadric of a 12-dimensional form $q\in I^3E$. Its norm on cycles is an isomorphism onto $E^\times$. To see this, the isotropic case is a rational quadric, or follows from \cite[Example~2.3]{CMS}. In the anisotropic case $q$ is universal by \lref{3.1} after scaling to represent 1. We show $\operatorname{Spin}(q)(E)/R=1$.
+
+Choose vectors $v(x)$ with $q(v(x))=x$ for all $x\in E^\times$. In the Clifford group take classes modulo $R\operatorname{Spin}(q)(E)$, a subgroup normal even under conjugation by odd vectors. Any two vectors of the same nonzero value give the same class, since their ratio is in the spin group of their span. For a line one may enlarge to a plane. Every subspace here is nonsingular by anisotropy. Spin groups in dimensions two to four are rational, being a one-dimensional torus, a norm-one quaternion group, or a product or quadratic restriction of scalars of such groups \cite{KMRT}. Write $w(x)=v(1)v(x)$ in the quotient. The two elements
+\[
+v(1)v(x),\qquad v(y)^{-1}v(yx)
+\]
+have the same Clifford norm and their ratio is in the spin group of the span of at most four vectors. Thus $w(y)w(x)=w(yx)$, and $w(b^2)=b$ by using $b v(1)$. Both choices of sign give the same class since $-1$ lies in the spin group of a nonsingular plane and that group is rational. Since $v(x)v(y)=x\,w(x)^{-1}w(y)=w(xy)$ in the quotient, Cartan--Dieudonn\'e gives every even Clifford element as $w$ of its norm. This proves the assertion about Spin. The spinor norm is onto by the same vectors. The norm-compatible isomorphism of \cite[Theorem~6.2]{CMS} now proves the assertion on cycles.
+
+\stat{Step 2. Splitting fields of transcendence degree one} If $B_0/k$ is a finitely generated field of transcendence degree one splitting $A$, then
+\begin{equation}\label{eq:12}
+K_2^M(B_0)=\sum_{L/B_0\ \mathrm{finite},\ X(L)\ne\varnothing}
+                       N_{L/B_0} K_2^M(L).
+\end{equation}
+Indeed $\cdtwo B_0\le4$ by \cite{Se}, also over its finite extensions. Write the Witt class of the defining form as a finite sum of scaled three-fold Pfister forms. For one such Pfister form with symbol $\alpha$, multiplication by $\alpha$ on $K_2^M/2$ is zero since $K_5^M/2=0$. In characteristic zero \cite[Theorem~2.1]{OVV} expresses each element modulo two as a sum of transfers from finite point fields of the norm quadric, which split the symbol. Doubles are transfers by restriction and norm from a quadratic splitting field, or the identity when already split.
+
+We extend this application of \cite{OVV} to odd positive characteristic. For a generator $\{b,c\}$ lift the three entries of $\alpha$ and $b,c$ to units of a complete Cohen DVR of residue $B_0$. The five-fold Pfister form is hyperbolic in the residue by the norm residue and dimension theorems. Its lifted form is isotropic by smooth Hensel lifting, hence hyperbolic. Consequently the lifted product vanishes in $K_5^M/2$ of the fraction field. Apply \cite{OVV} there to the lifted two-symbol. Multiply the resulting transfer equality by the symbol of a uniformizer in the first slot and take the tame residue. The projection formula and residue compatibility \cite[\S2]{Ro} express $\{b,c\}$ modulo two as a sum of transfers of degree-two residues from finite residue extensions. Each splits $\alpha$, since an isotropic line of the lifted three-fold Pfister form specializes by properness to an isotropic line of its nonsingular reduction. No assertion on the 2-dimension of the lifted field is needed. As before doubles are harmless. Iterating on the successive summands over the finite fields in each transfer gives \eqn{12}, since the resulting form is hyperbolic.
+
+\stat{Step 3. Comparing the two projections} We recall the elementary pushforward argument. For a proper map $Z\to T$ suppose the norms on $A_0$ with $K_1$ coefficients of the fibres at all closed points are isomorphisms to the residue multiplicative groups, and that over the generic point of every integral curve of $T$ the analogue of \eqn{12} holds for the fibre. Then pushforward is an isomorphism on $A_0(-,K_1)$. Surjectivity holds on cycles. For injectivity write the image of a cycle as a sum of tame-symbol boundaries. Lift each function-field element as a sum of transfers at points of the generic fibre. Taking closures of these points gives curves upstairs. If the point field chosen is larger than its image field, first transfer to the image field. Compatibility of tame symbols and norms shows that subtracting their boundaries leaves a cycle with zero pushforward as a cycle. It is a sum of fibre relations by the injectivity assumption.
+
+Apply this to $X\times Y\to Y$ by steps 1 and 2. Apply it also to $X\times Y\to X$, whose fibres at field-valued points are projective spaces since such points split $D$. Use the projective bundle formula \cite{Ro} and a rational point in the generic fibre. Hence both pushforwards are isomorphisms preserving the total norm. By \cite[Theorem~6.1]{CMS} the norm on $A_0(Y,K_1)$ is the reduced norm on $K_1(D)$. Its kernel is zero by Wang in index at most two and by the Rost injection $SK_1(D)\hookrightarrow H^4(k,\mathbb Z/2)$ for biquaternions \cite[Theorem~4]{Me95} in index four. Indeed $\cdtwo k\le3$ gives $H^4(k,\mathbb Z/2)=0$.
+\end{proof}
+
+\subsection{From cycles to paths at index four}\label{sec:8.3}
+
+The endpoint construction below adapts \cite[\S\S4--5]{CMS}. We separate the construction from the final application of the dimension bound. Put $\Gamma=\Gamma^+(A,\sigma)$, the even Clifford group, $\rho$ its Clifford norm, and
+\[
+\mathcal B=\Gamma(k)/RM(k).
+\]
+We have $\ker\rho=M$, and $\Gamma$ is the central product of $M$ with scalars over the kernel of $M\to\mathrm{SO}(A,\sigma)$. In particular $\rho(z)=z^2$ on scalars. The group $\Gamma$ is rational, being a scalar torsor over the rational special orthogonal group (Cayley transform). Conjugation preserves $RM(k)$. Over the infinite field $k$, rationality gives a path from $1$ to any element by intersecting two translates of a rational open set. The quotient is abelian since a path to a given element in $\Gamma$, commuted with a fixed element, gives a path in $M$.
+
+For $h(s)\in\rho\Gamma(k(s))$ a unit at 0 and 1, set
+\[
+\partial_\rho h=[g(1)g(0)^{-1}]\in\mathcal B,
+                  \qquad \rho(g)=h.
+\]
+Here $g$ is chosen regular at both endpoints. Such a lift exists by \cite[Theorem~1]{FP} applied to the generically trivial $M$-torsor of lifts over the regular semilocal ring there. The same assertion holds at the four corners of a rectangle in two variables. If $g_1,g_2$ are lifts, $g_1g_2^{-1}$ is regular at the endpoints and takes values in $M$. The difference of lifts is an $M$-path, so $\partial_\rho$ is well defined and multiplicative. In particular
+\[
+\partial_\rho(h_0)=1\text{ for a constant in the image},\qquad
+         \partial_\rho(v(s)^2)=[v(1)/v(0)]_{\mathrm{scal}}.
+\]
+For a function of two variables in the generic image and a unit at the corners, take a single lift at the four corners. The products of endpoint differences along the two routes from $(0,0)$ to $(1,1)$ agree. This observation will give all relations required below.
+
+If $E/k$ is finite and $X(E)\ne\varnothing$, define
+\[
+T_E(u)=\partial_\rho N_{E/k}(1-s+su),\qquad u\in E^\times .
+\]
+The argument of $\partial_\rho$ is in the image. Over $E$ the algebra splits and the form is isotropic, hence the spinor norm takes every value, also over function fields. The boundary for $M\to\mathrm{SO}(A,\sigma)$ is $\rho$ modulo squares, and $\mathrm{SO}$ is rational. Thus \cite[II.3.2]{G97} gives the required norm principle, with squares supplied by scalars. The same reasoning works for arbitrary finite extensions of function fields admitting an $X$-point.
+
+If $v(s)\in E(s)^\times$ has $v(0)=v(1)=1$, use the rectangle
+\[
+N_{E/k}(1-z+zv(s)).
+\]
+The norm is a unit at all four corners and is in the generic image by the same norm principle. Three edges are constant, so $\partial_\rho N_{E/k}v=1$. Hence $T_E$ is multiplicative by comparing the product of linear paths with the linear path to the product. If $k\subset E_0\subset E$ and $X(E_0)\ne\varnothing$, the same argument over $E_0$ gives
+\begin{equation}\label{eq:13}
+T_E(u)=T_{E_0}(N_{E/E_0}u).
+\end{equation}
+In applying the rectangle here one takes the norm from $E_0$ to $k$ of the comparison of the two paths over $E_0$.
+
+We claim that $(x,u)\mapsto T_{k(x)}(u)$ induces a homomorphism
+\begin{equation}\label{eq:14}
+\beta:A_0(X,K_1)\longrightarrow\mathcal B,\qquad
+                     \rho\beta=N_X.
+\end{equation}
+It suffices to verify that $\beta$ kills tame-symbol boundaries. By \eqn{13} we may work on a normalized projective integral curve $C'$ mapping to $X$. Symbols $\{f,g\}$ with disjoint divisor supports generate its function field $K_2^M$ \cite[Lemma~5.1]{CMS}. For clarity the argument uses only regularity of the curve. For a common point $x$, weak approximation gives $h$ with $v_x(h)=v_x(f)$ and $v_y(h)=0$ at every other point in the support of $g$. In $\{f,g\}=\{h,g\}+\{f/h,g\}$ the first pair has one common point and the second has one fewer than the original pair. This reduces the argument to a single overlap. For one common point $x$, on the affine complement clear the poles of $f$ by multiplying by a regular function with the prescribed zeros and a unit at the support of $g$ there, and use bilinearity. Do likewise for $g$ in each resulting pair. The required choices follow by the Chinese remainder theorem. Now for pole orders $n,m>0$ at $x$, put $n'=n/\gcd(n,m)$, $m'=m/\gcd(n,m)$. As $\{1-g,g\}=0$, the Steinberg relation gives
+\[
+m'\{f,g\}=\{f^{m'}/(1-g)^{n'},g\},
+\]
+where the right-hand pair has disjoint divisor supports. At $x$ the new first entry has order $-nm'+mn'=0$. Away from $x$ the zeros of $1-g$ are disjoint from the divisor of $g$. Hence the displayed multiple is generated by disjoint pairs, and interchanging the entries handles $n'$. B\'ezout finishes the reduction. Constant entries already have empty support.
+
+For nonconstant $f$ set $t=f$ and use the rectangle
+\[
+H(z,t)=N_{k(C')/k(t)}(1-z+zg),\qquad
+                     z=0,1,\quad t=\infty,0 .
+\]
+The generic $X$-point supplies the norm condition. The function is a unit at the four corners because $g$ is a unit above $0,\infty$. Indeed the morphism to the $t$-line is finite flat, and on a fibre the determinant of multiplication is the product of residue norms with the lengths as exponents. The two edges in $z$, taken as a quotient at $t=0$ over $t=\infty$, give
+\[
+\prod_{x\in\operatorname{supp}(f)}
+                          T_{k(x)}(g(x))^{v_x(f)}.
+\]
+The edge $z=0$ is constant. On $z=1$ put $t=(s-1)/s$. By the divisor of the norm of $g$, normalized to value one at infinity,
+\[
+\frac{N(g)(t)}{N(g)(\infty)}
+  =\prod_{x\in\operatorname{supp}(g)}
+          N_{k(x)/k}(1-s+s f(x))^{v_x(g)} .
+\]
+The sign follows from $1-f(x)/t=(1-s+sf(x))/(1-s)$ and degree zero of the divisor of $g$. Thus the same endpoint difference equals $\prod_x T_{k(x)}(f(x))^{v_x(g)}$. This is precisely the tame-symbol relation, with no sign term by disjointness. If $f$ is constant, interchange entries or both are constant. These calculations work for inseparable finite morphisms as well, by determinant norms and lengths. The norm identity in \eqn{14} follows on generators, since $\rho(\partial_\rho h)=h(1)/h(0)$ and the linear path has endpoint norms $1$ and $N_{E/k}u$.
+
+\stat{Generation by scalars and cycles} The group $\mathcal B$ is generated by the scalar classes and $\operatorname{im}\beta$. Join 1 to any element by a rational path in $\Gamma$, and factor its Clifford norm $h(s)$ as a product of normalized irreducibles $f(s)/f(0)$ with integer exponents. An odd exponent implies that over $E=k[s]/f$ the character $\rho$ has index one by \cite{MeN}. This implies $X(E)\ne\varnothing$. Here is the lattice check. A degree-one cocharacter projects to an orthogonal cocharacter not lifting to Spin. In split orthogonal coordinates $(m_1,\ldots,m_6)$ this says $\sum m_i$ is odd, as the $D_6$ coroot lattice has even sum. Each strictly positive weight space of the natural representation corresponds to an isotropic right ideal of $A_E$, by the weight idempotents of the homomorphism $\mathbb G_m\to\mathrm{GL}_1(A_E)$. Its dimension over a splitting field is divisible by $\operatorname{ind} A_E$. The sum of the positive weights counted with multiplicity is $\sum|m_i|$, odd. Thus the algebra splits and some positive weight occurs. An isotropic line inside that positive weight space supplies the required point of $X$.
+
+For this $f$, $\partial_\rho(f/f(0))=T_E(1-1/\bar s)$, which is in the image of \eqn{14} by pushing a point down via \eqn{13}. Even powers give scalars. This proves generation.
+
+\stat{Eliminating the scalar} For $d\le2$, \cite[Theorems~6.2 and 6.5]{CMS} and \lref{8.2} already show $M(k)/R=1$. For $d=4$ write a class from $M(k)$ as $[c]_{\mathrm{scal}}\beta(z)$. By \eqn{14}, $N_X z=c^{-2}$, so $c^2\in\operatorname{Nrd}(D^\times)$. Express $c$ via \eqn{10} as a product of norms $N_{E/k}b$. For each such $E$ there is a quadratic extension $L/E$ with $X(L)\ne\varnothing$. Indeed $\operatorname{ind} A_E=2$, since $d=4$ and $[E:k]=2$, and \cite[Example~2.5]{CMS} gives a degree-two point. Equivalently diagonalize the skew-hermitian quaternion form and split the quaternion by the quadratic subfield generated by one nonzero pure diagonal entry. Its skew-hermitian line becomes a binary form of square discriminant there and is isotropic.
+
+Push the cycle with coefficient $b\in E^\times\subset L^\times$ down from this $L$-point. Its norm is $(N_{E/k} b)^2$ and its image by $\beta$ is
+\[
+\partial_\rho\bigl(N_{E/k}(1-s+sb)^2\bigr)
+                       =[N_{E/k} b]_{\mathrm{scal}}.
+\]
+Multiplying the cycles gives one of norm $c^2$ with image $[c]_{\mathrm{scal}}$. By injectivity in \lref{8.2} it is the inverse of $z$ in multiplicative cycle notation. Therefore the original class is trivial in $\mathcal B$, proving $M(k)/R=1$. Combining \eqn{2} and \eqn{11} proves Theorem~\ref{thm:C}. No isomorphism of the full Clifford quotient with the cycle group was assumed at index four.
+
+\section{A second obstruction in type \texorpdfstring{$E_8$}{E8}}\label{sec:9}
+
+We now prove Theorem~\ref{thm:E}. This time the square of the prescribed scalar is a joint norm, and we detect its class modulo a product of biquadratic norm groups. We use the $A_7$ subgroup of $E_7$ and the torus $x^2=N(y)$ of \cite[\S5.2]{G15}. The argument on points will use neither weak approximation nor an inference from nonrationality.
+
+The distinction between the two kinds of norm obstruction is important here. For $V=(\mathbb Z/2)^3$ the kernel of
+\[
+ H^2(V,\sq)\longrightarrow\prod_{C\subset V\ \mathrm{cyclic}} H^2(C,\sq)
+\]
+is zero. Indeed, in a central extension by $\mathbb Z/2$ which splits on every cyclic subgroup, both lifts of each element have square one. The extension group is therefore elementary abelian, and the sequence splits as a sequence of vector spaces. Consequently the nonvanishing with these coefficients invoked in \cite[Remark~5.2.3]{G15} cannot be used here. Our argument for the adjoint quotient uses a functional on products of biquadratic norms. It makes no assertion about the analogous calculation with coefficients of order four.
+
+A functional on a torus field $F$ detects the desired scalars. Three Laurent parameters give a division algebra $D$ of degree eight. We control leading coefficients of norms from fields reducing its index to at most two. A fourth parameter then gives the anisotropic kernel by twisting. The minuscule variety relates its point fields to exactly this index bound.
+
+\subsection{A functional on a torus field}\label{sec:9.1}
+
+Start with $F_0,a_i,F_{0,\triangle}$ as in \secno{4.1} and put $F=F_0(T^r)$, with
+\[
+T=\{(x,y)\in\mathbb G_m\times
+             \operatorname{Res}_{F_{0,\triangle}/F_0}\mathbb G_m\mid x^2=N_{F_{0,\triangle}/F_0}y\}.
+\]
+Over $F_{0,\triangle}$ one of the eight coordinates $y_g$ can be eliminated. This is a geometrically integral torus of dimension eight. Write $x_j,y_j$ for its generic pairs and $F_\triangle=F_{0,\triangle} F$. Define
+\[
+\mathcal P(F)=F^{\times2}
+      \prod_{F\subset B\subset F_\triangle,\ [B:F]=4}N_{B/F}B^\times .
+\]
+\begin{lemma}\label{lem:9.1}
+The $x_j$ are independent modulo $\mathcal P(F)$.
+\end{lemma}
+
+\begin{proof}
+The split coordinate ring over $F_{0,\triangle}$ is factorial. Its units modulo constants form the direct sum of lattices on $X_j,Y_{j,g}$ with $2X_j=\sum_gY_{j,g}$, where $X_j$ denotes the exponent vector of $x_j$. Define $\epsilon_j$ on the units by reading the coefficient of $X_j$ modulo two. This is invariant under $V=\operatorname{Gal}(F_\triangle/F)\simeq(\mathbb F_2)^3$. Extend it to a multiplicative-to-additive homomorphism $F_\triangle^\times\to\mathbb F_2$ as follows. In each orbit of prime ideals of height one choose a generator $f$ of one prime with stabilizer $H$, and choose a vector-space complement $Q$ to $H$. Give each of the generators $q(f)$, $q\in Q$, value zero. Factoriality gives a well-defined extension. For $h\in H$ the map $h\mapsto\epsilon_j(h(f)/f)$ is a linear character by invariance on units. Thus for any $g\in V$
+\[
+\epsilon_j(gq(f))=\epsilon_j(h(f)/f),
+             \qquad h=\operatorname{pr}_H g
+\]
+using the chosen complement and commutativity. On every two-dimensional subgroup $P$ the sum of a linear character over $P$ is zero modulo two. The sum on units is also zero. Hence $\epsilon_j(\prod_{g\in P}g(z))=0$ for every $z\in F_\triangle^\times$. For a biquadratic subfield use $P$ complementary to its fixing subgroup. Restriction to $F^\times$ thus annihilates $\mathcal P(F)$ and takes $x_i$ to the Kronecker delta, as claimed.
+\end{proof}
+
+\subsection{Angular components of index-reducing norms}\label{sec:9.2}
+
+Set $K=F((t_1))((t_2))((t_3))$ and
+\[
+D=(a_1,t_1)\otimes(a_2,t_2)\otimes(a_3,t_3),\qquad
+ \mathcal S(D)=\langle N_{L/K} L^\times\mid [L:K]<\infty,\
+                                        \operatorname{ind}D_L\le2\rangle .
+\]
+Let ${\mathrm{ac}}:K^\times\to F^\times$ be the multiplicative leading coefficient for the three variables. For a finite extension of $K$ we use the same notation $\mathcal S$ with the new base field.
+
+\begin{lemma}\label{lem:9.2}
+One has
+\begin{equation}\label{eq:15}
+\operatorname{ind}D=8,\qquad
+                {\mathrm{ac}}(\mathcal S(D))\subset\mathcal P(F).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first prove a division test. Over a Henselian valued field of residue characteristic different from two, tensor quaternion symbols $(u_i,z_i)$ with units of independent residual square classes and values $v(z_i)$ independent modulo two. The tensor is division of degree $2^m$ for $m$ factors. The square roots of the units generate an unramified field of degree $2^m$. Expand over that field in the ordered monomials of the other quaternion generators, giving them values $v(z_i)/2$. Values of distinct summands are incongruent modulo the base value group, so multiplication preserves the unique leading product, since the sign automorphisms preserve valuation. Thus there are no zero divisors, and finite dimensionality gives a division algebra. Applying the test with $z_i=t_i$ proves the first claim.
+
+Let $L/K$ be finite with $\operatorname{ind}D_L\le2$, $l$ its final residue field, $U=Kl$ the constant extension and $e=[L:U]$, as in \secno{4.2}. Write $r_0$ for the rank of the $a_i$ in $l^\times/l^{\times2}$. If $r_0\le1$, $l$ contains a biquadratic subfield of $F_\triangle$, and the result follows from ${\mathrm{ac}}(N_{U/K}z)=N_{l/F}{\mathrm{ac}}(z)$.
+
+Take $r_0\ge2$ and $y\in L^\times$. Let $n$ be the order of $v(y)$ modulo $\Gamma_U$. As in \secno{4.2} we may replace $y$ modulo squares so that
+\[
+y^n=b\,t^m,\qquad b\in l^\times,\quad m\in\mathbb Z^3
+\]
+and $U(y)/U$ has degree $n$. If $e/n$ is even the norm is a square. Otherwise $D_{U(y)}$ has index at most two by odd-degree invariance of the 2-primary index. Over $U$ its index is $2^{r_0}$ by the division test after changing the basis of the monomials modulo two and using bilinearity of quaternion symbols. The index divides the product of an extension degree and the index after extension, by restriction of modules. Thus $2^{r_0-1}\mid n$. In particular $n$ is even, $J=m\bmod2\ne0$, and the kernel of
+$\Gamma_U/2\to\Gamma_{U(y)}/2$ is exactly $\langle J\rangle$, since the value-group quotient is cyclic of even order. The class of $t^m$ becomes the class of $b$ over $U(y)$.
+Indeed $\Gamma_{U(y)}=\Gamma_U+\mathbb Z v(y)$ by the equality of the degree and the value index. If $2(\gamma+i v(y))\in\Gamma_U$, then $n\mid 2i$. The only possible nonzero kernel class is therefore that of $nv(y)$, and it is nonzero by minimality of $n$.
+
+View the Brauer sum $\sum_i(a_i,t_i)$ as given by a tensor in
+$(l^\times/l^{\times2})\otimes_{\mathbb F_2}(\Gamma_U/2)$ via our monomial section. Its support in the second factor, the image after contraction by all linear functionals on the first factor, has dimension $r_0$. If $J$ is outside this support, an adapted basis still gives $r_0$ independent ramified symbols over $U(y)$, impossible. Otherwise use $J$ as first basis vector of the support. We get
+\begin{equation}\label{eq:16}
+(a',b)+\sum_{i=2}^{r_0}(a_i',z_i)
+\end{equation}
+where the coefficients are independent products of the original units modulo squares over $l$, and the $z_i$ have independent values modulo two over $U(y)$.
+
+If $r_0=3$, \eqn{16} has index at least four. To justify this even with the first quaternion present, extend the residue field by the function field of its smooth conic, which splits that quaternion and preserves independence of the other two classes by geometric integrality. This can be realized without changing the value group. Adjoin one transcendental with Gauss valuation, henselize, then take the unramified lift of the finite separable extension defining the conic function field over the rational field. The unit quaternion splits by Hensel lifting. The remaining two factors are division by the test, a contradiction.
+
+So $r_0=2$. Write $a_2'=d'$. The residual quaternion $(a',b)$ splits over $l(\sqrt{d'})$. Otherwise tensoring with $(d',z_2)$ gives a division algebra of degree four. Indeed over the unramified quadratic extension the first quaternion has division residue, and the minimum coefficient valuation in a lifted quaternion basis is multiplicative by reduction. Adding the other generator of square $z_2$ gives two terms in different value classes and again preserves the leading product.
+
+It follows that $b$ is a product of norms from $l(\sqrt{a'})$ and $l(\sqrt{a'd'})$. If the quaternion splits over $l$ this is immediate. Otherwise $l(\sqrt{d'})$ embeds as a maximal subfield. In the pure quaternion space choose a nonzero vector perpendicular to generators of square $a'$ and $d'$. Its square $z$ is nonzero and gives $(a',b)=(a',z)=(d',z)$, hence $(a',b/z)=(a'd',z)=0$. Since $r_0=2$, there is a unique nontrivial square class $a_I$ in the span of the $a_i$ over $F$ which becomes trivial in $l$. Choose a product $a_J$ lifting either $a'$ or $a'd'$. As its residue class in $l$ is nontrivial, $I$ and $J$ are independent. Thus $l(\sqrt{a_J})$ contains the biquadratic field $F(\sqrt{a_I},\sqrt{a_J})$. By transitivity each of the two norm factors contributes to $\mathcal P(F)$ after taking the norm from $l$ to $F$. Finally ${\mathrm{ac}}(N_{L/U} y)\equiv b$ modulo squares, since $-1$ is a square. This proves \eqn{15}.
+\end{proof}
+
+\subsection{The minuscule variety in alternating coordinates}\label{sec:9.3}
+
+We give the representation details for the index test. All fields in this construction contain $\mathbb C$. For the split simply connected $E_7$, use the realization in the sum-zero hyperplane in eight variables. The roots are $e_i-e_j$ and the half-vectors with four plus signs and four minus signs. The difference roots give the full-rank $A_7$. On the minuscule module the weights are
+\[
+\pm(e_i+e_j-\tfrac14\textstyle\sum_h e_h),\qquad i<j .
+\]
+Indeed these form the orbit of a dominant minuscule weight with pairings $0,\pm1$ and multiplicities one. The only minuscule vertex is 7. By highest weight theory \cite{Bou}, for an eight-space $V$ with fixed volume, the 56-dimensional module and the Lie algebra restrict to
+\[
+\Lambda^2V\oplus\Lambda^2V^*,\qquad
+    \mathfrak{sl}(V)\oplus\Lambda^4 V.
+\]
+The module is faithful since the highest weight generates the order-two cocentre. The images of $\mathrm{SL}(V)$ in the simply connected and adjoint groups are thus $\mathrm{SL}_8/\mu_2$ and $\mathrm{SL}_8/\mu_4$. In $\mathrm{SL}_8/\mu_2$ the scalar centre $\mu_4$ acts by opposite characters $z,z^{-1}$ on the two summands. Indeed a scalar $\zeta\in\mu_8$ acts by $z=\zeta^2$ and $z^{-1}$, and it becomes central in $E_7$ precisely when $\zeta^4=1$. The nonidentity image $s$ of this scalar centre in the adjoint group acts by $-1$ on $\Lambda^4 V$ and trivially on $\mathfrak{sl}(V)$. Thus the identity component of its centralizer is exactly the displayed subgroup of type $A_7$.
+
+Write a vector as $(A,B)$, bivector and two-form, with their skew matrix identifications. The projective closed orbit $X_7$ satisfies
+\begin{equation}\label{eq:17}
+AB=\lambda I,\qquad A\wedge A=c\,*(B\wedge B),
+\end{equation}
+for a fixed nonzero $c\in\mathbb C$, where $*$ uses the chosen volume. To prove the identities, observe that the fourth exterior summand of the Lie algebra exchanges the two module summands by the wedge map followed by volume duality in one direction and contraction in the other. Each map is unique up to scalar by the exterior Pieri rule, and both scalars are nonzero by irreducibility. Each off-diagonal map is symmetric under dual pairing, since two-forms commute under wedge. Thus the alternating pairing between the two summands is invariant. For a highest weight vector $v$, $\langle Zv,v\rangle=0$ for all Lie algebra elements $Z$, because twice its weight is neither zero nor a root. This persists on the orbit. For $Z\in\mathfrak{sl}_8$ it says $AB$ is scalar by trace pairing. For $Z\in\Lambda^4V$ it is the second equality up to the indicated nonzero constant.
+
+On this orbit invertible $A$ occur, and their projection is dense in $\mathbb P(\Lambda^2V)$. Indeed there are $63-36=27$ positive roots outside the $E_6$ Levi, so the affine cone has dimension 28. If $A$ is singular and nonzero, $AB=0$. If $A$ has rank six, $B$ is supported on a two-space, so $B\wedge B=0$ while $A\wedge A\ne0$. In general, the rank-$2h$ stratum of alternating tensors on an $n$-space has dimension $2h(n-2h)+\binom{2h}{2}$ by first choosing the support. In rank four the space of such $A$'s has dimension $4(8-4)+6=22$, and $B$ lies on the complementary four-space, subject to a nonzero specified Pfaffian, giving at most five more dimensions. In rank two the bound is $13+9$, since $B$ has rank at most two on a six-space. For $A=0$ it is 13. If $A$ is invertible, $B=\lambda A^{-1}$ with $\lambda\ne0$ and \eqn{17} gives $\operatorname{Pf}(A)=c'\lambda^2$ for a nonzero constant $c'$. Indeed write $A$ in alternating blocks of parameters $a_1,\ldots,a_4$ in a volume-one basis. The corresponding parameters of $B$ are $-\lambda/a_i$. Comparing the coefficient on blocks 1 and 2 with that on the complementary blocks gives $a_1a_2=c'\lambda^2/(a_3a_4)$, as asserted. Thus the generic projection has finite fibres and the dimensions give dominance.
+
+Realize $V$ as the tensor product of three symplectic planes. Their product alternating bivector $A_0$ is nondegenerate. The map $\mathrm{SL}_2^3\to\mathrm{SL}_8/\mu_2$ factors through $\mathrm{PGL}_2^3$ since each central sign acts as a scalar sign. Twist by the three quaternion classes of $D$, obtaining a strongly inner group $M_0$ of type $E_7$ containing $\mathrm{SL}_1(D)/\mu_2$. Indeed the endomorphism algebra twists to the tensor product, and the conjugation descent on $\mathrm{SL}_8$ is by the same inner automorphisms. The bivector $A_0$ remains rational and identifies a descended $A$ with $A A_0^{-1}\in D$. The volume and Pfaffian descend as well. More explicitly, the map $A\mapsto AA_0^{-1}$ intertwines the action on bivectors with conjugation on endomorphisms, because the product of the three symplectic groups fixes $A_0$. The dual identification sends $B$ to $A_0B$.
+
+Over any extension $B_0/K$ twist further by $u\in B_0^\times/B_0^{\times4}=H^1(B_0,\mu_4)$ through the scalar centre just described. Denote the resulting group by $M_u$. Both twists use cocycles in the simply connected group. Conjugation on that group factors through $\mu_4/\mu_2$, so as an inner form $M_u$ depends only on the square class of $u$. On inserting $u^{1/4}A,u^{-1/4}B$ into \eqn{17} the second equation becomes $u A\wedge A=c\,*(B\wedge B)$. Replacing the Kummer representative convention by its inverse has no effect on square classes.
+
+\begin{lemma}\label{lem:9.3}
+For the twisted minuscule variety one has
+\begin{equation}\label{eq:18}
+X_7(M_u)(B_0)\ne\varnothing
+              \quad\Longrightarrow\quad
+              u\in B_0^{\times2}\mathcal S(D_{B_0}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With a rational point the parabolic variety has a rational big cell and its points are dense. Choose a point with $A$ invertible and with
+\[
+P(Z)=\operatorname{Pf}(ZA_0-A)/\operatorname{Pf}(A_0)
+\]
+separable. The open condition is nonempty by dominance and the four distinct alternating block ratios in the split model. The rational projective point has a vector representative over $B_0$ in the twisted module, since it is a one-dimensional subspace over that field. The comparison of blocks now gives $u\operatorname{Pf}(A)=c'\lambda^2$. Each irreducible factor of $P$ provides an extension reducing the index to at most two. Over its root field the element $ZA_0-A$, interpreted via $A_0$, has nullity exactly two over a splitting field, since the determinant is the square of a polynomial with a simple zero and alternating rank drops by at least two. Its kernel gives a right ideal of reduced dimension two. The root field therefore reduces the index to a divisor of two. The product of the norms of the roots, one per factor, is $P(0)$ because the total degree is four. In particular $P(0)=\operatorname{Pf}(A)/\operatorname{Pf}(A_0)$ belongs to $\mathcal S(D_{B_0})$. Both $c'$ and $\operatorname{Pf}(A_0)$ are squares in $\mathbb C^\times$, proving \eqn{18}.
+\end{proof}
+
+\subsection{The last valuation and the exceptional group}\label{sec:9.4}
+
+Use the fourth variable $t$ and put $K'=K((t))$, $M=M_t$. We show $M$ is anisotropic. Over $K((\sqrt t))$ the inner twist is undone, with descent involution the nontrivial image $s$ of the scalar centre in $M_{0,\mathrm{ad}}$ together with the field involution. A proper parabolic defined over $K'$ would specialize by properness to an $s$-stable proper parabolic over $K$ of the constant group. Its intersection with the connected centralizer of $s$ in the adjoint group is a proper parabolic there. Indeed over an algebraic closure $s$ lies in the parabolic by self-normalization and belongs to a maximal torus therein. A defining cocharacter in that torus restricts the parabolic construction to the centralizer. It is noncentral there because this semisimple centralizer has full rank. The intersection descends and is impossible since the centralizer is isogenous to $\mathrm{SL}_1(D)$ with $D$ division.
+
+For every finite $L/K'$ with $X_7(M)(L)\ne\varnothing$, write $l$ for its residue at $t$, $\pi$ for a uniformizer, $e$ for the ramification index and $v=\overline{t/\pi^e}\in l^\times$. Then
+\begin{equation}\label{eq:19}
+{\mathrm{ac}}_t(N_{L/K'}L^\times)\subset K^{\times2}\mathcal S(D).
+\end{equation}
+If $e$ is odd, use the twisted equation $t A\wedge A=c\,*(B\wedge B)$ in the constant descended lattices. The two orders before any cancellation in the exterior squares, $e+2v_L(A)$ and $2v_L(B)$, are unequal, with zero components assigned infinite order. Divide by the smaller power and reduce. One nonzero alternating residue has exterior square zero, hence rank two. Identification by $A_0$ or its dual gives $\operatorname{ind}D_l\le2$. Every leading norm coefficient is a norm from $l/K$ up to sign.
+
+If $e$ is even, the adjoint twist over $L$ has unit representative $t/\pi^e$ and extends over the valuation ring by the unit Kummer torsor. Properness yields $X_7(M_v)(l)\ne\varnothing$. By \eqn{18}, $v\in l^{\times2}\mathcal S(D_l)$. To see that this suffices, pass first to the constant unramified field $l((t))$ inside $L$. The residue extension is separable in characteristic zero, so Hensel lifting gives this subfield. For a unit of residue $b$ the leading norm coefficient to this field is $b^e$. For $\pi$ it is $(-1)^{e-1}/v$, as follows on replacing $\pi$ by a unit multiple of residue one with $e$-th power $t/v$ using Hensel's lemma. Its polynomial has degree $e$ by valuation. Taking norms down from $l$ proves \eqn{19} by transitivity, also justifying the odd case. This is why keeping the leading coefficient of a ramified uniformizer matters.
+
+Finally $F_\triangle$ embeds as a maximal subfield after adjoining the three Laurent variables to it inside $D$. Each $y_j$ thus has reduced norm $x_j^2$. In $(\mathrm{SL}_1(D)/\mu_4)(K')$ it gives a point represented geometrically by $y_j/\sqrt[4]{x_j}$. The norm of the denominator as a central scalar in degree eight is $(\sqrt[4]{x_j})^8=x_j^2$. Conjugates of this representative differ by scalars in $\mu_4$, giving a rational point of the quotient. This subgroup lies in $M_{\mathrm{ad}}$, unchanged by the last central twist. Its boundary for the simply connected cover is $x_j$ modulo squares, since $\mu_4\to\mu_2$ is squaring. By \eqn{19} and \eqn{15} the successive leading coefficient map sends the denominator of \eqn{1} into $\mathcal P(F)$. By \lref{9.1} the displayed classes are independent in the quotient of \eqn{1}.
+
+The quaternion symbols, the scalar cocycle and the displayed projective points are defined over $F(t_1,t_2,t_3,t)$. Anisotropy persists on descent and any relation would persist on extension to $K'$. Twisting split $E_8$ through its node-8 derived Levi by the simply connected $E_7$-cocycle gives a group of precisely the required index as in \secno{3}. The transcendence degree is $1+8r+4$.
+
+For infinitely many classes take the directed union over the finite products of $T$. The algebra and the two twists are defined over the common field of parameters. A parabolic over the union, or a relation involving finitely many norms and points of $X_7$, would be witnessed at one finite stage. Indeed the extensions are separable and one needs only their defining polynomials, point coordinates, norm arguments and a square root of the resulting ratio. This proves Theorem~\ref{thm:E}.
+
+\section{The remaining image and the range of vanishing}\label{sec:10}
+
+\subsection{The kernel of the map from the simply connected cover}\label{sec:10.1}
+
+The last term of \eqn{2} by itself is only a quotient of $W$. We now describe the preceding kernel. Let $k$ be infinite of characteristic different from two. For $E_{7,1}^{66}$ take $Y_*=X_3(M)$, the maximal-isotropic component at ambient vertex 3. For $E_{8,1}^{133}$ take $Y_*=X_7(M)$. Put
+\[
+\begin{gathered}
+ P=(\mathbb G_m\times M)/C,\qquad
+ \rho[z,m]=z^2,\qquad
+ N_* = N_{Y_*},\\
+ J_*=\{(z,c)\in A_0(Y_*,K_1)\times k^\times:N_*z\,c^2=1\}.
+\end{gathered}
+\]
+Here $C$ is embedded diagonally, with its inclusion in $M$ from \secno{2}.
+\begin{proposition}\label{prop:kernel}
+In both cases there is an exact sequence
+\begin{equation}\label{eq:20}
+J_* \xrightarrow{\ \theta\ } M(k)/R \longrightarrow W(G,k)
+ \longrightarrow \rho P(k)\big/\big(k^{\times2}N_* A_0(Y_*,K_1)\big)
+ \longrightarrow 1 .
+\end{equation}
+In the half-spin case the norm subgroup $N_* A_0$ is exactly the group generated by norms from fields making $\sigma$ hyperbolic. The variety $Y_*$ is different from the variety $X$ of lines in \secno{8}.
+\end{proposition}
+
+\begin{proof}
+In both cases a degree-one cocharacter for $\rho$ exists over $E$ exactly when $Y_*(E)\ne\varnothing$. For the adjoint quotient this was proved in \secno{7}. In $D_6$ the required lattice coset is the half-spin coweight at 3 by \secno{8.1}. Without a circled spin vertex the available fundamental coweights have classes only zero or vector, by the $D_6$ root lattice. A circled spin vertex gives a maximal isotropic ideal, hence hyperbolicity. In that event vertex 3 is circled as shown in \secno{8.1}. This proves the equivalence. \lref{7.2} gives the right term of \eqn{20} since $P\to M/C$ is a split-torus torsor, and point norms and norms from finite fields with a point generate the same subgroup by transitivity.
+
+To describe $\theta$, use the endpoint construction of \secno{8.3} with $P$ in place of $\Gamma$ and $Y_*$ in place of $X$. The resulting map is
+\[
+\beta_*:A_0(Y_*,K_1)\to P(k)/RM(k),\qquad
+            \theta(z,c)=[c]_{\mathrm{scal}}\beta_*(z).
+\]
+Its value for $(z,c)\in J_*$ is in $M(k)/R$ by the norm equality. Two points in adapting \secno{8.3} merit verification. First, $P$ need not be rational. Nevertheless every endpoint difference is central modulo $RM(k)$, since a path in $P$ from 1 to that difference commuted with any fixed element gives a path from 1 in $M$. This gives multiplicativity, independence of lifts and the rectangle argument without assuming commutativity of $P(k)/RM(k)$. Second, for an extension with a $Y_*$-point, all scalars occur by evaluating a cocharacter, and their central boundaries come from paths. Thus \eqn{2} supplies the norm condition in every application, including over the function fields in the rectangle. All the tame-symbol relations of \secno{8.3} consequently apply.
+
+The map $P(k)/R\to W(G,k)$ is an isomorphism by the same split-torus argument as in \secno{2}. The image of $\theta$ dies there by construction. Conversely join 1 to a representative of a kernel element by a path in $P$. Factor its $\rho$-value as in the generation proof in \secno{8.3}. The odd powers come from points of $Y_*$ by the cocharacter test and the even powers supply a scalar. The endpoint is in $M$, so the resulting pair belongs to $J_*$. This proves \eqn{20}.
+\end{proof}
+
+For $E_{7,1}^{66}$ there is in addition an unconditional surjection
+\begin{equation}\label{eq:21}
+\ker[N_X:A_0(X,K_1)\to k^\times]\ \longrightarrow\ M(k)/R.
+\end{equation}
+For index at most two this is \cite{CMS}. In index four the construction and generation in \secno{8.3} use no dimension bound. For $[c]\beta(z)$ of norm one, $c^{-2}=N_X z$ belongs to $\operatorname{Nrd}D^\times$ by projection to the Severi--Brauer norm group, since all point fields split $D$ (equivalently use the transfer on $K_1(D)$). Therefore \eqn{10} and the degree-two point argument over $E$ express $[c]$ itself by a cycle of norm $c^2$. Multiplying the cycles proves \eqn{21} without the injectivity in \lref{8.2}. We do not assert that \eqn{21} is injective at index four.
+
+Thus vanishing for either index is equivalent to both equality of the two multiplier groups in \eqn{20} and surjectivity of $\theta$. At $\cdtwo\le3$ only the second test for the $E_7$ anisotropic kernel remains. The adjoint image of that kernel cannot be discarded merely because its scalar boundary vanishes.
+
+\subsection{Fields of arithmetic interest}\label{sec:10.2}
+
+For finite fields, local fields and global fields the vanishing assertion is classical \cite{G09}. By Theorems A--D and Table~\ref{tab:indices}, if $\operatorname{char}k\ne2$ and $\cdtwo k\le3$, all the exceptional indices except possibly $E_{8,1}^{133}$ have trivial $W$. For that index the last quotient in \eqn{20} is trivial. In particular this holds for the following fields.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Function fields of curves over finite extensions of $\mathbb Q_p$, including $p=2$ and $3$.
+\item Function fields of curves over totally imaginary number fields.
+\item Function fields of integral surfaces over finite fields of odd characteristic.
+\end{itemize}
+Over general fields the two rank-one indices of $E_8$ admit counterexamples by Theorems A and E. For $E_{7,1}^{66}$ outside the range of Theorem~\ref{thm:C}, \eqn{20} and \eqn{21} give criteria in characteristic different from two.
+
+The dimension estimates follow from \cite{Se} by adding one per transcendence variable. For $p$-adic curves the published $u=8$ theorem \cite{PSu,Le} excludes the fourteen-dimensional anisotropic form of Theorem~\ref{thm:A} and the 10-dimensional form of \secno{6}. For a smooth projective irreducible curve $C$ over $\mathbb Q_p$, \cite[Corollary~10.17]{GPS} says that an inner twist of the split simply connected $E_7$ by $\zeta$ is isotropic exactly when $6r(\zeta)=0$. In particular the remaining case cannot be removed by assuming a priori that the 2-primary invariant has order at most two. Tits's example over $\mathbb Q_p(t)$ recalled immediately after that corollary is anisotropic with trivial Tits algebras. Twisting the node-8 Levi as in \secno{9} gives a genuine index $E_{8,1}^{133}$ there. Existence of the index gives no nonzero Whitehead class by itself.
+
+\subsection{Characteristic two}\label{sec:10.3}
+
+\begin{proposition}\label{prop:two}
+Let $k$ have characteristic two.
+If $[k:k^2]\le4$, then index $E_{8,1}^{91}$ cannot occur, and for index $E_{8,1}^{133}$ the natural map $M(k)/R\to W(G,k)$ is surjective.
+If $[k:k^2]\le2$, then $W(G,k)=1$ for every simply connected, absolutely almost simple, isotropic exceptional group.
+\end{proposition}
+\begin{proof}
+Ordinary Galois $2$-dimension alone does not control the size of nonsingular anisotropic forms. Suppose $\operatorname{char} k=2$ and $[k:k^2]\le4$. Use quadratic pairs for the type $D$ data \cite{KMRT}. The vector algebra in the $D_7$ row still splits by the same Tits test. A nonsingular quadratic form of dimension $2m$ restricts on a maximal totally isotropic subspace for its alternating polar form to a sum of $m$ scalar multiples of squares. It is isotropic if $m>[k:k^2]$, by linear dependence over $k^2$. Consequently $E_{8,1}^{91}$ cannot occur.
+
+For $E_{8,1}^{133}$ we still have surjectivity
+\[
+M(k)/R\longrightarrow W(G,k)
+\]
+under the same bound. Indeed let $a$ be a nonsquare and write $k_1=k(\sqrt a)$, $k_2=k(\sqrt[4]a)$. Restriction of degree-three cohomology with coefficients $\mathbb Z/2(2)$ to $k_1$ is zero. In the description of \cite[\S2]{GPS} this follows already on the coefficient module $K_2^M(k_{\mathrm{sep}})/2$ by the Bloch--Gabber--Kato injection into two-forms \cite{BK}. Extend $a$ to a 2-basis of $k$, of size at most two. It remains a 2-basis over the separable closure, and its differential $da$ becomes zero on adjoining $\sqrt a$. All exterior two-forms from the old field thus map to zero. Purely inseparable extension identifies the absolute Galois groups, with the indicated map on coefficient modules. For clarity, $H^3(k,\mathbb Z/2(2))$ here is $H^1(k,K_2^M(k_{\mathrm{sep}})/2)$, and it maps onto the 2-torsion of $H^3(k,\mathbb Q/\mathbb Z(2))$ by the coefficient sequence. Over $k_1$ a 2-basis is obtained by replacing $a$ by $\sqrt a$, so the same argument applies to $\sqrt a$. The two steps kill the part of the Rost invariant of order dividing four, first killing its double and then its restriction. By \cite[Theorem~10.10]{GPS} vertex 7 is circled over $k_2$. The fundamental coweight in the adjoint quotient gives all boundaries by paths, as the cocharacter lattice calculation is integral and the square map is understood in flat cohomology. Apply \eqn{2} to $N_{k_2/k}(\sqrt[4]a)=a$. This proves the assertion. When $[k:k^2]\le2$, the two-forms are already zero. Hence there is no nonzero $2$-torsion in degree three, and the $2$-primary part of the Rost invariant vanishes. The same theorem excludes anisotropic strongly inner $E_7$ in this case.
+
+Assume now $[k:k^2]\le2$. By Theorem~\ref{thm:B} and Table~\ref{tab:indices}, only the half-spin case remains. Its algebra $A$ has exponent dividing two. Base change to $k^{1/2}$ splits it, since the composite with the square isomorphism $k^{1/2}\to k$ acts on the Brauer group as multiplication by two (square the scalar cocycle). Thus $d\le2$. For a nonsquare $a$, this extension is $k(\sqrt a)$. The resulting 12-dimensional nonsingular form has trivial discriminant and Clifford invariant, so lies in $I_q^3$ and is hyperbolic. Indeed its anisotropic part has dimension at most four by the polar-space argument, and a nonzero anisotropic member of $I_q^3$ has dimension at least eight \cite{Sp}. The vertex-3 cocharacter from \secno{8.1} and \eqn{2} therefore account for the boundary of $a=N(\sqrt a)$. For a perfect field there are no nonsquares to consider.
+
+It remains to handle Spin itself. Apply \cite[Theorem~6.5]{CMS} in its quadratic-pair form. The two pushforwards in Step 3 of \secno{8.2} are still isomorphisms. Over a finite splitting field or a transcendence-degree-one splitting field the imperfection degree is respectively at most two or four, by the $2$-basis formula. In fact, if $F/k$ is finitely generated of transcendence degree $m$, then $[F:F^2]=2^m[k:k^2]$. A transcendence basis gives this equality for a rational function field $F_0$, and $[F^2:F_0^2]=[F:F_0]$ cancels the finite degrees in the tower. Thus the 12-dimensional quadric is isotropic throughout, giving the needed closed-fibre norm isomorphism and a rational point for the generic-fibre transfers. The norm on $A_0(X,K_1)$ consequently identifies with the reduced norm on $K_1(D)$. Its kernel vanishes by Wang's theorem, so $M(k)/R=1$ by the cited comparison. Together with the boundary computation and \eqn{2}, this proves vanishing.
+\end{proof}
+
+For a function field of a surface over a finite field of characteristic two the imperfection degree is four. The last half-spin argument does not cover that case.
+Thus for $[k:k^2]=4$ the half-spin index and the image for $E_{8,1}^{133}$ remain open here.
+
+\subsection{Comparison with the classical examples}\label{sec:10.4}
+
+For a division algebra $D$, $\mathrm{SL}_1(D)$ is anisotropic if $D\ne k$. Its radical-generated quotient is then the whole group of points. The equality $\mathrm{SL}_1(D)(k)/R=SK_1(D)$ is the reduced Whitehead calculation. The isotropic realization of $SK_1(D)$ as $W$ is $\mathrm{SL}_m(D)$, $m\ge2$, by elementary matrices and the Dieudonn\'e determinant \cite[\S2]{G09}.
+
+Consider first $\mathbb Q_p((t))$. Its $t$-adic residue field has characteristic zero, $\mathrm{cd}_\ell=2$ for every prime $\ell$, and the value group has $\ell$-rank one. Thus the field has $\mathrm{cd}_\ell=3$, and \cite[Theorem~1.1]{So} gives trivial $SK_1$ for every primary division algebra there. Primary decomposition gives the general assertion. The local calculation even excludes a biquaternion division algebra there. A nonzero ramified 2-torsion Brauer class is a constant class plus $(a,t)$, and the residue extension by $\sqrt a$ kills the constant quaternion class by the local invariant formula. The unramified case is already of index at most two. The tame decomposition here also applies for $p=2$, since the residue of the \emph{outer} valuation has characteristic zero.
+
+Platonov's construction \cite{Pl}, \cite[\S2]{G09} uses two independent Laurent parameters over a suitable base, for instance a $p$-adic field with two independent quadratic extensions. The tensor of the two corresponding cyclic algebras with separate parameters has index four by the division test in \secno{9.2}. The quotient of the norm-one group of the biquadratic extension by the augmentation subgroup is $\widehat H^{-1}(V_4,L^\times)\simeq \widehat H^{-3}(V_4,\mathbb Z)=H_2(V_4,\mathbb Z)\simeq\mathbb Z/2$ by local class field theory \cite{SeL}. Platonov's epimorphism gives a nonzero reduced Whitehead group. The iterated Laurent field here has cohomological dimension \emph{four}. No general conclusion for all classical groups at dimension three follows.
+
+\section*{Computational checks}
+
+The companion program checks the exceptional root counts, the opposition filter, the lattice computations of Table~\ref{tab:levi} and the minuscule weights. It enumerates the 512 linear maps between two three-dimensional binary spaces used to test the residue calculation, and tests the parity argument of \secno{4.2} on 75,500 elements of finite value-group quotients with cyclic factors of order at most nine. For \secno{9} it checks 3,248 character sums and 3,584 cases of loss of a value class, and tests complementary Pfaffians on explicit matrices. These computations are finite. Anisotropy, independence of the norm classes and the arguments over arbitrary field extensions are proved in the text.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{KMRT}
+\small
+\setlength{\itemsep}{3pt plus 1pt}
+
+\bibitem[ACP]{ACP}
+S.~Alsaody, V.~Chernousov and A.~Pianzola, with an appendix by R.~M.~Weiss,
+\href{https://doi.org/10.1017/fms.2021.65}{On the Tits--Weiss conjecture and the Kneser--Tits conjecture for $E_{7,1}^{78}$ and $E_{8,2}^{78}$},
+\emph{Forum Math. Sigma} \textbf{9} (2021), e75, 25~pp.
+
+\bibitem[AB]{AB}
+M.~Archita and K.~J.~Becher, $R$-triviality for groups of proper projective similitudes,
+\href{https://arxiv.org/abs/2506.21717}{arXiv:2506.21717}.
+
+\bibitem[BR]{BR}
+K.~J.~Becher and R.~Rasson, Constructing non-$R$-trivial proper projective similitudes in low transcendence degree,
+\href{https://arxiv.org/abs/2612.00405}{arXiv:2612.00405}.
+
+\bibitem[BK]{BK}
+S.~Bloch and K.~Kato,
+\href{https://www.numdam.org/item/PMIHES_1986__63__107_0/}{$p$-adic \'etale cohomology},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{63} (1986), 107--152.
+
+\bibitem[BT]{BT}
+A.~Borel and J.~Tits,
+\href{https://www.numdam.org/item/PMIHES_1965__27__55_0/}{Groupes r\'eductifs},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{27} (1965), 55--150.
+
+\bibitem[Bou]{Bou}
+N.~Bourbaki, \emph{Groupes et alg\`ebres de Lie}, chapitres IV--VI and VII--VIII, Hermann, Paris, 1968 and 1975.
+
+\bibitem[Ce]{Ce}
+K.~\v{C}esnavi\v{c}ius, with an appendix by A.~Bouthier and F.~Scavia,
+Kneser--Tits over fields of cohomological dimension $\le 2$,
+\href{https://arxiv.org/abs/2611.27803}{arXiv:2611.27803}.
+
+\bibitem[CMU]{CMU}
+V.~Chernousov and A.~Merkurjev,
+\href{https://doi.org/10.1006/jabr.1998.7534}{$R$-equivalence and special unitary groups},
+\emph{J. Algebra} \textbf{209} (1998), no.~1, 175--198.
+
+\bibitem[CMS]{CMS}
+V.~Chernousov and A.~Merkurjev,
+\href{https://doi.org/10.1090/S0894-0347-01-00365-4}{$R$-equivalence in spinor groups},
+\emph{J. Amer. Math. Soc.} \textbf{14} (2001), no.~3, 509--534.
+
+\bibitem[CP]{CP}
+V.~I.~Chernousov and V.~P.~Platonov,
+\href{https://doi.org/10.1515/crll.1998.108}{The rationality problem for semisimple group varieties},
+\emph{J. Reine Angew. Math.} \textbf{504} (1998), 1--28.
+
+\bibitem[SGA3]{SGA3}
+M.~Demazure and A.~Grothendieck (eds.),
+\emph{Sch\'emas en groupes III. Structure des sch\'emas en groupes r\'eductifs},
+SGA~3, Lecture Notes in Math. \textbf{153}, Springer, Berlin, 1970.
+
+\bibitem[EKM]{Sp}
+R.~Elman, N.~Karpenko and A.~Merkurjev,
+\emph{The Algebraic and Geometric Theory of Quadratic Forms},
+Amer. Math. Soc. Colloq. Publ. \textbf{56}, Providence, 2008.
+
+\bibitem[EP]{Val}
+A.~J.~Engler and A.~Prestel, \emph{Valued Fields},
+Springer Monogr. Math., Springer, Berlin, 2005.
+
+\bibitem[FP]{FP}
+R.~Fedorov and I.~Panin,
+\href{https://doi.org/10.1007/s10240-015-0075-z}{A proof of the Grothendieck--Serre conjecture on principal bundles over regular local rings containing infinite fields},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{122} (2015), 169--193.
+
+\bibitem[Ga]{Ga}
+S.~Garibaldi,
+\href{https://doi.org/10.1112/S0010437X06002417}{Kneser--Tits for a rank 1 form of $E_6$ (after Veldkamp)},
+\emph{Compos. Math.} \textbf{143} (2007), no.~1, 191--200.
+
+\bibitem[GMS]{GMS}
+S.~Garibaldi, A.~Merkurjev and J.-P.~Serre, \emph{Cohomological Invariants in Galois Cohomology},
+Univ. Lecture Ser. \textbf{28}, Amer. Math. Soc., Providence, 2003.
+
+\bibitem[GPS]{GPS}
+S.~Garibaldi, V.~Petrov and N.~Semenov,
+\href{https://doi.org/10.1215/00127094-3165434}{Shells of twisted flag varieties and the Rost invariant},
+\emph{Duke Math. J.} \textbf{165} (2016), no.~2, 285--339.
+
+\bibitem[G97]{G97}
+P.~Gille,
+\href{https://www.numdam.org/item/PMIHES_1997__86__199_0/}{La $R$-\'equivalence sur les groupes alg\'ebriques r\'eductifs d\'efinis sur un corps global},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{86} (1997), 199--235.
+
+\bibitem[G09]{G09}
+P.~Gille,
+\href{https://www.numdam.org/item/AST_2009__326__39_0/}{Le probl\`eme de Kneser--Tits},
+\emph{Ast\'erisque} \textbf{326} (2009), Exp.~983, 39--81.
+
+\bibitem[G15]{G15}
+P.~Gille,
+\href{https://doi.org/10.7146/math.scand.a-21160}{Construction de vari\'et\'es de groupes exceptionnels non $k$-rationnelles},
+\emph{Math. Scand.} \textbf{116} (2015), no.~2, 182--221.
+
+\bibitem[KMRT]{KMRT}
+M.-A.~Knus, A.~Merkurjev, M.~Rost and J.-P.~Tignol, \emph{The Book of Involutions},
+Amer. Math. Soc. Colloq. Publ. \textbf{44}, Providence, 1998.
+
+\bibitem[Lam]{Lam}
+T.~Y.~Lam, \emph{Introduction to Quadratic Forms over Fields},
+Grad. Stud. Math. \textbf{67}, Amer. Math. Soc., Providence, 2005.
+
+\bibitem[Le]{Le}
+D.~B.~Leep, \href{https://doi.org/10.1515/crelle.2012.029}{The $u$-invariant of $p$-adic function fields},
+\emph{J. Reine Angew. Math.} \textbf{679} (2013), 65--73.
+
+\bibitem[Me95]{Me95}
+A.~S.~Merkurjev,
+\href{https://doi.org/10.1090/pspum/058.2/1327307}{Certain $K$-cohomology groups of Severi--Brauer varieties},
+in \emph{$K$-Theory and Algebraic Geometry. Connections with Quadratic Forms and Division Algebras}, Proc. Sympos. Pure Math. \textbf{58}, part~2, Amer. Math. Soc., Providence, 1995, 319--331.
+
+\bibitem[MeN]{MeN}
+A.~S.~Merkurjev, A norm principle for algebraic groups,
+\emph{St. Petersburg Math. J.} \textbf{7} (1996), no.~2, 243--264.
+
+\bibitem[Me96]{Me96}
+A.~S.~Merkurjev,
+\href{https://www.numdam.org/item/PMIHES_1996__84__189_0/}{$R$-equivalence and rationality problem for semisimple adjoint classical algebraic groups},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{84} (1996), 189--213.
+
+\bibitem[OVV]{OVV}
+D.~Orlov, A.~Vishik and V.~Voevodsky,
+\href{https://doi.org/10.4007/annals.2007.165.1}{An exact sequence for $K_*^M/2$ with applications to quadratic forms},
+\emph{Ann. of Math.} (2) \textbf{165} (2007), no.~1, 1--13.
+
+\bibitem[PSu]{PSu}
+R.~Parimala and V.~Suresh,
+\href{https://doi.org/10.4007/annals.2010.172.1391}{The $u$-invariant of the function fields of $p$-adic curves},
+\emph{Ann. of Math.} (2) \textbf{172} (2010), no.~2, 1391--1405.
+
+\bibitem[PTW]{PTW}
+R.~Parimala, J.-P.~Tignol and R.~M.~Weiss,
+\href{https://doi.org/10.1007/s00031-011-9165-2}{The Kneser--Tits conjecture for groups with Tits-index $E_{8,2}^{66}$ over an arbitrary field},
+\emph{Transform. Groups} \textbf{17} (2012), no.~1, 209--231.
+
+\bibitem[PS]{PS}
+V.~Petrov and A.~Stavrova,
+\href{https://doi.org/10.1007/s00031-010-9112-7}{The Tits indices over semilocal rings},
+\emph{Transform. Groups} \textbf{16} (2011), no.~1, 193--217.
+
+\bibitem[Pl]{Pl}
+V.~P.~Platonov, On the Tannaka--Artin problem,
+\emph{Soviet Math. Dokl.} \textbf{16} (1975), 468--471.
+
+\bibitem[PY]{Ya}
+V.~P.~Platonov and V.~I.~Yanchevski\u{\i},
+Dieudonn\'e's conjecture on the structure of unitary groups over a division ring, and Hermitian $K$-theory,
+\emph{Math. USSR-Izv.} \textbf{25} (1985), no.~3, 573--599.
+
+\bibitem[PR]{PR}
+G.~Prasad and M.~S.~Raghunathan,
+\href{https://doi.org/10.1007/BF02567402}{On the Kneser--Tits problem},
+\emph{Comment. Math. Helv.} \textbf{60} (1985), 107--121.
+
+\bibitem[QT]{QT}
+A.~Qu\'eguiner-Mathieu and J.-P.~Tignol,
+\href{https://doi.org/10.4171/dms/7/23}{The Arason invariant of orthogonal involutions of degree 12 and 8, and quaternionic subgroups of the Brauer group},
+\emph{Doc. Math.}, Extra Vol. Alexander S. Merkurjev's Sixtieth Birthday (2015), 529--576.
+
+\bibitem[Ro]{Ro}
+M.~Rost, Chow groups with coefficients, \emph{Doc. Math.} \textbf{1} (1996), 319--393.
+
+\bibitem[Se]{Se}
+J.-P.~Serre, \emph{Galois Cohomology}, Springer Monogr. Math., Springer, Berlin, 2002.
+
+\bibitem[SeL]{SeL}
+J.-P.~Serre, \emph{Local Fields}, Grad. Texts in Math. \textbf{67}, Springer, New York, 1979.
+
+\bibitem[So]{So}
+A.~Soman,
+\href{https://doi.org/10.1007/s00013-019-01344-3}{On triviality of the reduced Whitehead group over Henselian fields},
+\emph{Arch. Math.} \textbf{113} (2019), no.~3, 237--245.
+
+\bibitem[SV]{SV}
+T.~A.~Springer and F.~D.~Veldkamp, \emph{Octonions, Jordan Algebras and Exceptional Groups}, Springer Monogr. Math., Springer, Berlin, 2000.
+
+\bibitem[Th]{Th}
+M.~Thakur,
+\href{https://doi.org/10.1090/tran/8744}{Albert algebras and the Tits--Weiss conjecture},
+\emph{Trans. Amer. Math. Soc.} \textbf{375} (2022), no.~9, 6075--6091.
+
+\bibitem[Ti]{Tits}
+J.~Tits, Classification of algebraic semisimple groups, in \emph{Algebraic Groups and Discontinuous Subgroups}, Proc. Sympos. Pure Math. \textbf{9}, Amer. Math. Soc., Providence, 1966, 33--62.
+
+\bibitem[Vo]{Voe}
+V.~Voevodsky,
+\href{https://www.numdam.org/item/PMIHES_2003__98__59_0/}{Motivic cohomology with $\mathbb Z/2$-coefficients},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{98} (2003), 59--104.
+
+\bibitem[Wa]{Wang}
+S.~Wang, \href{https://doi.org/10.2307/2372036}{On the commutator group of a simple algebra},
+\emph{Amer. J. Math.} \textbf{72} (1950), 323--334.
+\end{thebibliography}
+
+\end{document}
