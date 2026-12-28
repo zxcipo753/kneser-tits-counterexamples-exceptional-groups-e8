@@ -352,6 +352,7 @@ def test_norms():
             if all((e*r//t)%2==0 for t,r in zip(m,b)):
                 assert (e//n)%2==0
             count+=1
+    assert count == 75500
     # Exact polynomial identity over Z, checked on a unisolvent grid.
     # Degree bounds in (sqrt(a),sqrt(b),Z) are (4,4,4).
     for a,b,z in product(range(-2,3),repeat=3):
@@ -363,12 +364,16 @@ def test_norms():
         e = Q(u*u-z,v*v)
         lhs = ((x+u)**2+d*y*y-e*v*v)**2-4*d*y*y*(x+u)**2
         assert lhs == 4*(x+u)**2*z
-    # The oriented rectangle t=(s-1)/s for the norm of g(z)=z-c, f(z)=z^m.
+    # For f=z^m and g=z-c the pole at infinity is shared. Check only the
+    # sign in the ratio for t=(s-1)/s. The moving argument is in Section 8.3.
     for m,c,s in product(range(2,8),range(-4,5),map(lambda i:Q(i,7),range(1,7))):
         if c==0: continue
         t=(s-1)/s
         assert (c**m-t)/(-t)==(1-s+s*c**m)/(1-s)
-        assert (1-s+s*c)**m == prod(1-s+s*c for _ in range(m))
+        # For g=(z-c)/(z-d) the divisors are disjoint. The norm is the
+        # ratio of the two evaluations of z^m-t, normalized to 1 at infinity.
+        d=5
+        assert (c**m-t)/(d**m-t)==(1-s+s*c**m)/(1-s+s*d**m)
     # Scalar removal in the degree-four argument by composing quadratic norms.
     for x,y,d,s in product(range(-2,3),range(-2,3),(2,3,5),(Q(0),Q(1,3),Q(1))):
         a,b=1-s+s*x,s*y
@@ -378,12 +383,15 @@ def test_norms():
     words = {tuple(sum(z*((x>>i)&1)*((x>>j)&1) for z,(i,j) in zip(c,mon))%2
                    for x in range(1,8)) for c in product(range(2),repeat=6)}
     assert len(words)==64
-    print("PASS norm lattice, 512 residue maps,",count,"ramification cases, field identities, cyclic restrictions")
+    print("PASS norm lattice, 512 residue maps,",count,"ramification cases, norm ratios, cyclic restrictions")
 
 def test_fields():
     # For Q_p a square class is u^i p^j, u a nonsquare unit, p odd.
-    # Symbols from local reciprocity are checked against direct solutions of
-    # x^2 - d y^2 = a mod p^2 admitting a smooth lift (ramified case divided by p).
+    # Compare Hilbert symbols with smooth residue solutions modulo p.
+    # For d=1 the algebra is split. For p | d and p | a, first put x=pX
+    # in x^2-d*y^2=a and divide by p. The reduced equation is
+    # -(d/p)*y^2 = a/p, with nonzero y required for a smooth lift.
+
     for p in (3,5,7,11,13,17,19):
         nonsquares={j for j in range(1,p) if pow(j,(p-1)//2,p)==p-1}
         u=min(nonsquares)
@@ -454,7 +462,7 @@ def test_fields():
             qpart=prod(p**i-1 for i in degrees)
             assert qpart%p and qpart%(p-1)**len(A)==0
             assert sum(degrees)+N==len(A)+2*N
-    print("PASS finite-field norms, proper similitudes, group degree products, Q_2 and 7 odd local Hilbert tables")
+    print("PASS finite-field norms, proper similitudes, group degree products, Q_2 and smooth reductions at 7 odd primes")
 
 
 def test_exceptional():
@@ -571,7 +579,9 @@ def test_a7():
     assert len({z for z in range(8) if z*2%8==0})==2
     assert len({z for z in range(8) if z*4%8==0})==4
     assert [(m*(8-m)+m*(m-1)//2) for m in (2,4,6,8)]==[13,22,27,28]
-    # 4-form equations in the alternating-pair model on a dense invertible chart.
+    # Six invertible examples for the twisted equations of Section 9.3.
+    # With c=1 use u=prod(z), varying by example, and B=lambda*A^(-1).
+    # These are coordinate identities and do not test Galois descent.
     def pf(A):
         if not A: return 1
         return sum((-1)**(j+1)*A[0][j]*pf(sub(A,[i for i in range(1,len(A)) if i!=j]))
@@ -585,6 +595,8 @@ def test_a7():
     def trans(A): return matrix(zip(*A))
     ident=matrix([unit(8,i) for i in V])
     rng=Random(819133)
+    twists=set()
+    minors=0
     for _ in range(6):
         z=[rng.randint(1,7) for _ in range(4)]
         P=[list(row) for row in ident]
@@ -595,30 +607,42 @@ def test_a7():
         assert mm(P,U)==ident
         A=mm(mm(P,diag_blocks(z)),trans(P))
         a0=mm(mm(P,diag_blocks([1]*4)),trans(P))
-        assert pf(A)==prod(z)
-        lam=prod(z)
+        u=prod(z)
+        twists.add(u)
+        assert pf(a0)==1 and pf(A)==u
+        lam=u
         B=mm(mm(trans(U),diag_blocks([-lam//x for x in z])),U)
         assert mm(A,B)==scale(ident,lam)
-        assert pf(A)*prod(z)==lam*lam
+        assert u*pf(A)==lam*lam
         for S in combinations(V,4):
             T=sorted(set(V)-set(S))
             sign=(-1)**sum(i>j for i in S for j in T)
-            assert prod(z)*pf(sub(A,S))==sign*pf(sub(B,T))
+            assert u*pf(sub(A,S))==sign*pf(sub(B,T))
+            minors+=1
         for t in range(5):
             assert pf(matrix([[t*x-y for x,y in zip(j,k)] for j,k in zip(a0,A)]))==prod(t-i for i in z)
-    # lambda annihilates subgroup sums on units and on every prime orbit
-    # for every stabilizer, complement and linear character of the stabilizer.
+    assert minors==6*70 and len(twists)>1
+    # Section 9.1. Ambient characters may coincide after restriction to H.
+    # Count both the loop iterations and the distinct restrictions per
+    # stabilizer, complement and plane. Check every translate in Q0.
+
     planes={frozenset(span((a,b))) for a,b in combinations(range(1,8),2)}
     subspaces=[{0},set(V)]+[{0,a} for a in range(1,8)]+list(planes)
-    count=0
+    count=distinct=pairs=0
     for H,Q0 in product(subspaces,repeat=2):
         if len(H)*len(Q0)!=8 or H & Q0 != {0}: continue
+        pairs+=1
+        restrictions=set()
         pi={a^b:a for a in H for b in Q0}
         for char in V:
             value=[bin(pi[i]&char).count("1")%2 for i in V]
             for P in planes:
                 assert all(sum(value[g^q] for g in P)%2==0 for q in Q0)
+                restrictions.add((P,tuple(value[h] for h in sorted(H))))
                 count+=1
+        assert len(restrictions)==len(H)*len(planes)
+        distinct+=len(restrictions)
+    assert (pairs,count,distinct)==(58,3248,1239)
     # Support of the tensor sum in (16) is the row space, tested for all
     # residual rank maps and all possible cyclic losses of value parity.
     cases=0
@@ -636,8 +660,11 @@ def test_a7():
                 for i in V:
                     if a[i]: assert len(span([ker[0],i]))==4
             cases+=1
-    print("PASS A7 inside E7, 56 weights, Pfaffian equations,",count,
-          "character sums and",cases,"cyclic rank tests")
+    assert cases==3584
+    print("PASS A7 inside E7, 56 weights,",minors,
+          "twisted complementary Pfaffian tests (6 matrices, u=prod(z))")
+    print("PASS",count,"character iterations,",distinct,
+          "distinct restricted cases and",cases,"cyclic rank tests")
 
 
 def test_char_two():
@@ -652,14 +679,13 @@ def test_char_two():
                 assert all(span((a,b))==basis for b in basis-{0,a})
         for m in (6,7):
             assert m>len(basis)
-            # Enumerate all square-dependence patterns of diagonal coefficients
-            # in the case of vectors of length m in a space of dimension <=2.
-            # In dimension 4 test the maximal rank and full row spaces below.
+            # Binary models only. Enumerate m-tuples of vectors in dimensions
+            # 1 and 2. In dimension 4 test one full-rank tuple per length.
             if r<=1:
                 for coeff in product(range(1<<len(basis)),repeat=m):
                     assert len(span(coeff)) < (1<<m)
             else:
-                assert len(span([1,2,4,8,0,0]))==16 < (1<<m)
+                assert len(span([1,2,4,8]+[0]*(m-4)))==16 < (1<<m)
     # X^e-a with e=2,4 in characteristic two.  The single nonzero entry
     # per column of multiplication by X yields a determinant of a.
     for e in (2,4):

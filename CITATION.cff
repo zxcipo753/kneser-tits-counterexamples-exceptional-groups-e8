@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying manuscript when using these computations."
 type: software
 title: "Counterexamples to the Kneser–Tits conjecture in type E8 and vanishing of exceptional Whitehead groups"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
 authors:
   - family-names: "Peng"
