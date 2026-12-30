@@ -12,7 +12,7 @@ from operator import mul, xor
 from random import Random
 
 if not __debug__:
-    raise SystemExit("Assertions required. Run python3 -I -B verify.py")
+    raise SystemExit("Assertions required. Run python3 -B -W error verify.py")
 
 def prod(xs):
     return reduce(mul, xs, 1)
@@ -202,6 +202,11 @@ def test_indices():
                     ("E6","2"):(2,2,4),("E7","13"):(3,3,4)}[name,code]
                 U0 = sorted(U)
                 A0 = sub(A,U0)
+                # The multiplier-one statement is for the admissible rows.
+                # The two excluded short-root diagrams give different values.
+                if (name, code) in (("G2", "2"), ("F4", "12")):
+                    multiplier = reduce(gcd, (max(d)//d[i] for i in U0))
+                    assert multiplier == (3 if name == "G2" else 2)
                 # A functional on weights killing all Levi roots must kill
                 # every restricted circled root if it comes from a Tits class.
                 chars = [v for v in product(range(prime),repeat=len(U0))
@@ -384,6 +389,158 @@ def test_norms():
                    for x in range(1,8)) for c in product(range(2),repeat=6)}
     assert len(words)==64
     print("PASS norm lattice, 512 residue maps,",count,"ramification cases, norm ratios, cyclic restrictions")
+
+def test_generators():
+    """Small exact checks for the generation and parameter arguments."""
+    V = set(range(8))
+    planes = {frozenset(span((a, b))) for a, b in combinations(range(1, 8), 2)}
+    # In each plane the three quadratic traces, less the plane trace,
+    # give twice the identity. The induced quartic norms give the full norm.
+    assert len(planes) == 7
+    for P in planes:
+        trace = Counter()
+        for tau in P-{0}:
+            trace.update((0, tau))
+        trace.subtract(P)
+        assert all(trace[g] == 2*int(g == 0) for g in V)
+        for tau in P-{0}:
+            Q0 = next(Q0 for Q0 in planes if tau not in Q0)
+            assert Counter(g^h for g in Q0 for h in (0, tau)) == Counter(V)
+            assert Counter(g^h for g in Q0 for h in P) == Counter({g: 2 for g in V})
+
+    # Twice the values of t^m j_I lie in a finite box for this test.
+    # The last variable is compared first. The exponent of the first
+    # coordinate d (t^m)^4 t_I^2 must be four times that of the second.
+    weighted = {}
+    weights = (1, 10, 100)
+    for m in product(range(-2, 3), repeat=3):
+        for I in product(range(2), repeat=3):
+            v = tuple(2*a+b for a, b in zip(m, I))
+            n = dot(weights, v)
+            assert n not in weighted
+            weighted[n] = v
+            assert 2*dot(weights, [4*a+2*b for a, b in zip(m, I)]) == 4*n
+            assert 2*dot(weights, [2*a+b for a, b in zip(m, I)]) == 2*n
+    assert [weighted[n] for n in sorted(weighted)] == sorted(weighted.values(), key=lambda v: v[::-1])
+    assert len(weighted) == 1000
+
+    # Coinvariants in the two split Lie summands. Even sign changes
+    # detect every off-diagonal matrix unit and every exterior 4-weight.
+    # A transvection applied to E_(i+1,i) supplies each simple diagonal.
+    signs = list(combinations(V, 2))
+    for support in signs + list(combinations(V, 4)):
+        assert any(len(set(support) & set(change)) == 1 for change in signs)
+    for i in range(7):
+        j = i+1
+        A = matrix([[int(r == t) + int((r, t) == (i, j)) for t in range(8)] for r in range(8)])
+        B = matrix([[int(r == t) - int((r, t) == (i, j)) for t in range(8)] for r in range(8)])
+        diag = [A[r][j]*B[i][r] for r in range(8)]
+        assert diag == [int(r == i)-int(r == j) for r in range(8)]
+    print("PASS 7 plane identities, 1000 weighted monomials and split Lie coinvariants")
+
+    # In (5), invariant unit exponents mod 2 reduce to 1 or the quartic.
+    fixed = []
+    for w in product(range(2), repeat=5):
+        if all(w[i] == (w[i^(g&3)] + (g>>2)*w[4]) % 2
+               for i in range(4) for g in V):
+            fixed.append(w)
+    assert fixed == [(0, 0, 0, 0, 0), (1, 1, 1, 1, 0)]
+
+    # In the split torus lattice write b X + sum m_g Y_g.
+    # On each tau-pair the cocycle condition is m_g + m_(g+tau) = -b.
+    # Normalize by the relation 2X=sum Y_g and by a coboundary.
+    count = 0
+    for tau, P in product(range(1, 8), planes):
+        if tau in P:
+            continue
+        assert {g^tau for g in P} == V-set(P)
+        for b, vals in product(range(-2, 3), product(range(-1, 2), repeat=4)):
+            m = dict(zip(sorted(P), vals))
+            m.update({g^tau: -b-m[g] for g in P})
+            q, bit = divmod(b, 2)
+            n = {g: m[g]+q for g in V}
+            assert all(n[g]+n[g^tau] == -bit for g in V)
+            # w -> w * tau(v)/v, where v is supported on P.
+            v = {g: (n[g]+bit if g in P else 0) for g in V}
+            out = {g: n[g]+v[g^tau]-v[g] for g in V}
+            assert all(out[g] == -bit*int(g in P) for g in V)
+            assert all(out[g^p] == out[g] for p in P for g in V)
+            count += 1
+    assert count == 11340
+
+    # Norm of 1-z/alpha from the companion matrix of p. Compute it
+    # as a determinant, including the sign for odd degrees.
+    def det(M):
+        a = [list(map(Q, row)) for row in M]
+        d = Q(1)
+        for j in range(len(a)):
+            i = next((i for i in range(j, len(a)) if a[i][j]), None)
+            if i is None:
+                return Q(0)
+            if j != i:
+                a[i], a[j] = a[j], a[i]
+                d = -d
+            d *= a[j][j]
+            for i in range(j+1, len(a)):
+                ratio = a[i][j]/a[j][j]
+                a[i] = [x-ratio*y for x, y in zip(a[i], a[j])]
+        return d
+
+    trials = 0
+    for n in range(1, 8):
+        coeff = [2]+[2*(-1)**i for i in range(1, n)]+[1]
+        A = [[-coeff[i] if j == n-1 else int(i == j+1)
+              for j in range(n)] for i in range(n)]
+        assert det(A) == (-1)**n*coeff[0]
+        for z in range(-4, 5):
+            B = [[x-z*int(i == j) for j, x in enumerate(row)] for i, row in enumerate(A)]
+            assert det(B)/det(A) == Q(sum(c*z**i for i, c in enumerate(coeff)), coeff[0])
+            trials += 1
+
+    # The quaternion monomials in a split matrix model have reduced norm
+    # t_I^4. Left multiplication by the split maximal subfield contributes
+    # the product of the eight diagonal entries.
+    for ts in ((2, 3, 5), (-1, 3, -2)):
+        for I in V:
+            B = [[(i+1)*prod(t for h, t in enumerate(ts) if I & j & (1<<h))
+                  if i == j^I else 0 for j in range(8)] for i in range(8)]
+            assert det(B) == prod(range(1, 9))*prod(
+                t for h, t in enumerate(ts) if I & (1<<h))**4
+    # Over a splitting field y consists of four conjugate pairs.
+    # Vary d and e independently and recover both entries and their norm.
+    blocks = 0
+    for d in product((-2, 1), repeat=4):
+        for e in product((-1, 0, 1), repeat=4):
+            y = [(a+3*b, a-3*b) for a, b in zip(d, e)]
+            z = [Q(u-v, 3*(u+v)) for u, v in y]
+            assert all((a*(1+3*b), a*(1-3*b)) == pair
+                       for a, b, pair in zip(d, z, y))
+            assert prod(u*v for u, v in y) == prod(d)**2 * prod(1-9*b*b for b in z)
+            blocks += 1
+    assert blocks == 1296
+
+    # Three quadratic subfields of a split biquadratic algebra.
+    # Coordinates are indexed by V_4. Use Hilbert 90 witnesses (w_i,1),
+    # which also work when w_i=-1. Check both choices of the sign of x.
+    samples = 0
+    for x, a, b, c in product(map(Q, (-2, -1, 1, 2)), repeat=4):
+        u = [a, b, c, x*x/(a*b*c)]
+        fs = []
+        for i in range(1, 4):
+            w = [u[g]*u[g^i]/x for g in range(4)]
+            f = [w[0] if g in (0, i) else Q(1) for g in range(4)]
+            h = next(g for g in range(1, 4) if g != i)
+            assert all(f[g]/f[g^h] == w[g] for g in range(4))
+            fs.append(f)
+        scalars = [u[g]/prod(f[g] for f in fs) for g in range(4)]
+        assert len(set(scalars)) == 1
+        assert scalars[0]**2 * prod(f[0] for f in fs) == x
+        samples += 1
+    assert samples == 256
+    print("PASS", samples, "three-subfield identities with signed first coordinates")
+    print("PASS invariant units,", count, "cocycle normalizations,", trials,
+          "parameter norms, 16 split monomial determinants and", blocks, "quartic reductions")
+
 
 def test_fields():
     # For Q_p a square class is u^i p^j, u a nonsquare unit, p odd.
@@ -699,6 +856,7 @@ def test_char_two():
 if __name__ == "__main__":
     test_indices()
     test_norms()
+    test_generators()
     test_fields()
     test_exceptional()
     test_a7()
